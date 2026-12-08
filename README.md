@@ -123,8 +123,8 @@ Code. The details are in [Quick start](#quick-start) below.
 
 - Starts locked. Agents can connect and see the tools, but every tool call is refused until you
   unlock with Touch ID or your password.
-- Approve each agent: every new connection names the program behind it ("claude (pid 4242) in
-  Terminal") and waits for your Touch ID. A stolen token or session ID gets 403.
+- Approve each agent: every new program names itself ("claude 2.1.339 in Terminal") and waits for
+  your Touch ID once; its later sessions get in without asking. A stolen token or session ID gets 403.
 - Auto-lock after a stretch of no tool calls (default 15 min) and at a hard limit after unlocking
   (default 4 h). Making the limits longer needs Touch ID.
 - Lock or Quit stops a running call within about 0.1 s. Pause (or the global hotkey **⌃⌥⌘⎋**)
@@ -236,15 +236,21 @@ relaunching it. Only approve it when you meant to start a session.
 ### Connection approval
 
 The token alone isn't enough: Claude Code keeps it in plain text in `~/.claude.json`, where any
-process running as you could read it. So every new MCP session waits for you. Keywright finds the
+process running as you could read it. So every new program waits for you. Keywright finds the
 process on the other end of the connection and asks, with Touch ID or your password, "let claude
-(pid 4242) in Terminal control this Mac through Keywright", with the program's full path. Refuse,
-and the client gets 403. A session that connected while Keywright was locked asks at its first
-tool call after you unlock instead; refuse, and its calls fail until the next lock. An approved
-process isn't asked again until you lock; Lock forgets every approval, so each session asks again
-at its first call after the next unlock (it stays connected). A session only answers the process it was approved for, so another program that learns
-its session ID gets 403 too, and a process Keywright can't identify is refused without asking.
-Each `keywright-run` is a new process, so each run asks once.
+2.1.339 in Terminal control this Mac through Keywright", with the program's full path. Refuse, and
+the client gets 403 (or its calls fail) until the next lock, without asking you again. A session
+that connected while Keywright was locked asks at its first tool call after you unlock instead.
+
+Approval is per **program**, not per process: the program's path plus the app macOS holds
+responsible for it (the terminal). Approve "claude in Terminal" once and every Claude Code session
+in that terminal, now and later, is let in without another prompt, including after a lock: the
+unlock itself already takes Touch ID. A different program, the same program in another app, or a
+new version at a new path asks once. Approvals last until you quit Keywright or pick **Approved
+agents → Forget approved agents**. A session still only answers the process it started in, so
+another program that learns its session ID gets 403, and a process Keywright can't identify is
+refused without asking. Approve a general-purpose program (such as `python3`) only if you're happy
+for every script of it in that terminal to drive the Mac.
 
 ### Auto-lock
 
@@ -303,7 +309,8 @@ inside the app being checked.
 - Permissions: Accessibility, Screen Recording, Input Monitoring, Microphone and Camera. Click one to get the
   system prompt (if it isn't granted yet) and the matching System Settings pane.
   **Copy terminal check command** is there too (see Check your terminal).
-- **Approved agents**: the programs you approved since unlocking (see Connection approval).
+- **Approved agents**: the programs you approved since Keywright started, and **Forget approved
+  agents** (see Connection approval).
 - **Copy Claude Code command…** (Touch ID), which copies:
 
 ```bash

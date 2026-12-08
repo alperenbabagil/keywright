@@ -177,6 +177,12 @@ actor SessionRouter {
         }
     }
 
+    /// Every session asks again at its next tool call (the owner forgot the approved programs).
+    func forgetApprovals() {
+        epoch += 1
+        for sid in sessions.keys { sessions[sid]?.approved = false; sessions[sid]?.refused = false }
+    }
+
     init(factory: @escaping @Sendable () async throws -> Server, idleTimeout: TimeInterval, locked: Bool = false) {
         self.factory = factory
         self.idleTimeout = idleTimeout
@@ -318,6 +324,11 @@ public final class MCPHTTPHost: @unchecked Sendable {
     /// false to refuse it. Sessions then only answer that pid.
     public func setApproveSession(_ f: (@Sendable (PeerProcess?) async -> Bool)?) async {
         await router.setApprove(f)
+    }
+
+    /// Every session asks for approval again at its next tool call.
+    public func forgetApprovals() async {
+        await router.forgetApprovals()
     }
 
     /// Locked: clients still connect and list tools, but every tool call is refused and nobody is

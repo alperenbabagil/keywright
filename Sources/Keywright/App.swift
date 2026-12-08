@@ -27,28 +27,50 @@ enum LaunchSettings {
     }
 }
 
-/// Asks the owner, one request at a time, whether a process may start an MCP session. An
-/// approved pid is remembered until the next lock; an unidentified process is refused.
+/// Asks the owner, one request at a time, whether a process may start an MCP session.
+///
+/// Approval is per program, not per process: the key is the executable's path plus the app macOS
+/// holds responsible for it (the terminal), so approving "claude in Terminalo" once covers every
+/// Claude session started there, including ones that start later. Approved programs are kept until
+/// Keywright quits or the owner picks Forget approved agents; locking doesn't forget them, because
+/// unlocking already needs Touch ID and a lock alone mustn't mean five prompts after the unlock.
+/// A refusal is kept until the next lock, so a client that retries isn't asked again and again.
+/// An unidentified process is refused.
 actor SessionApprovals {
-    private var approved: Set<Int32> = []
+    private var approved: Set<String> = []
+    private var refused: Set<String> = []
     private var tail: Task<Bool, Never>?
 
-    func reset() { approved = [] }
-    private func isApproved(_ pid: Int32) -> Bool { approved.contains(pid) }
-    private func add(_ pid: Int32) { approved.insert(pid) }
+    static func key(_ peer: PeerProcess) -> String {
+        peer.path + " in " + (Peer.responsibleApp(of: peer.pid) ?? "?")
+    }
+
+    /// Lock: refusals are forgotten, so the owner can change their mind after the next unlock.
+    func lockReset() { refused = [] }
+    /// Forget approved agents: every program asks again.
+    func forgetAll() { approved = []; refused = [] }
+    private func decided(_ key: String) -> Bool? {
+        if approved.contains(key) { return true }
+        if refused.contains(key) { return false }
+        return nil
+    }
+    private func record(_ key: String, _ ok: Bool) {
+        if ok { approved.insert(key) } else { refused.insert(key) }
+    }
 
     func ask(_ peer: PeerProcess?) async -> Bool {
         guard let peer else {
             Log.write("connection refused: the connecting process couldn't be identified")
             return false
         }
-        if approved.contains(peer.pid) { return true }
+        let key = Self.key(peer)
+        if let d = decided(key) { return d }
         let previous = tail
         let t = Task { () -> Bool in
             _ = await previous?.value
-            if await self.isApproved(peer.pid) { return true }
-            let ok = await AppState.shared.askOwner(peer)
-            if ok { await self.add(peer.pid) }
+            if let d = self.decided(key) { return d }
+            guard let ok = await AppState.shared.askOwner(peer) else { return false }  // locked meanwhile
+            self.record(key, ok)
             return ok
         }
         tail = t
@@ -81,7 +103,7 @@ final class AppState: ObservableObject {
     /// e.g. "locks in 12 min", refreshed by the timer.
     @Published var autoLockIn: String?
     private var unlockedAt: Date?
-    /// Programs approved since the last unlock, for the menu ("claude (pid 123) in Terminalo").
+    /// Programs approved since Keywright started (or since Forget), for the menu ("claude 2.1.339 in Terminalo").
     @Published var approvedClients: [String] = []
     let approvals = SessionApprovals()
 
@@ -191,35 +213,45 @@ final class AppState: ObservableObject {
         if let host { Task { await host.setLocked(true) } }
         locked = true
         unlockedAt = nil
-        approvedClients = []
         let approvals = self.approvals
-        Task { await approvals.reset() }
+        Task { await approvals.lockReset() }
         lockReason = reason
         autoLockIn = nil
-        Log.write("locked: tool calls refused, approvals forgotten" + (reason.map { " (auto-lock: \($0))" } ?? ""))
+        Log.write("locked: tool calls refused" + (reason.map { " (auto-lock: \($0))" } ?? ""))
     }
 
     // MARK: Connection approval
 
-    /// Touch ID / password prompt for one connecting process. Refused while locked.
-    func askOwner(_ peer: PeerProcess) async -> Bool {
-        guard !locked else { return false }
+    /// Touch ID / password prompt for one connecting program. Nil when locked (no answer).
+    func askOwner(_ peer: PeerProcess) async -> Bool? {
+        guard !locked else { return nil }
         let app = Peer.responsibleApp(of: peer.pid)
-        let who = "\(peer.name) (pid \(peer.pid))" + (app.map { " in \($0)" } ?? "")
+        let who = peer.name + (app.map { " in \($0)" } ?? "")
         let ctx = LAContext()
         ctx.localizedCancelTitle = "Refuse"
         NSApp.activate(ignoringOtherApps: true)
         do {
             let ok = try await ctx.evaluatePolicy(.deviceOwnerAuthentication,
-                                                  localizedReason: "let \(who) control this Mac through Keywright. Program: \(peer.path)")
-            guard ok, !locked else { return false }
+                                                  localizedReason: "let \(who) control this Mac through Keywright, now and in its later sessions, until you quit Keywright or forget it. Program: \(peer.path)")
+            guard !locked else { return nil }
+            guard ok else { return false }
             approvedClients.append(who)
-            Log.write("connection approved: \(who) \(peer.path)")
+            Log.write("program approved: \(who) (pid \(peer.pid)) \(peer.path)")
             return true
         } catch {
-            Log.write("connection refused by the owner: \(who) \(peer.path)")
+            guard !locked else { return nil }
+            Log.write("program refused by the owner until the next lock: \(who) (pid \(peer.pid)) \(peer.path)")
             return false
         }
+    }
+
+    /// Every program asks for Touch ID again at its next tool call.
+    func forgetApprovals() {
+        approvedClients = []
+        if let host { Task { await host.forgetApprovals() } }
+        let approvals = self.approvals
+        Task { await approvals.forgetAll() }
+        Log.write("approved agents forgotten")
     }
 
     // MARK: Auto-lock
@@ -385,11 +417,12 @@ struct MenuContent: View {
         }
         if !state.locked {
             if state.approvedClients.isEmpty {
-                Text("No agent approved yet — each new one asks for Touch ID")
+                Text("No agent approved yet — each new program asks for Touch ID once")
             } else {
                 Menu("Approved agents (\(state.approvedClients.count))") {
                     ForEach(state.approvedClients, id: \.self) { Text($0) }
-                    Text("Lock forgets them")
+                    Divider()
+                    Button("Forget approved agents (each asks again)") { state.forgetApprovals() }
                 }
             }
             Text((state.paused ? "Paused — tool calls fail with \"paused\"" : (state.busy ? "Running a tool call…" : "Ready"))

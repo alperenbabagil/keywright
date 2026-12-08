@@ -7,10 +7,12 @@ permissions you grant it. Its safeguards:
 - Every request needs the bearer token, which is generated on first run and kept in the login
   Keychain. The menu never shows it; copying or regenerating it needs Touch ID, and a copied token
   is cleared from the clipboard after 60 s.
-- Every new MCP session needs the owner's approval (Touch ID or password), which names the
-  connecting program, its pid and the app it runs in. A session that connected while locked asks
-  at its first tool call after unlocking. A session answers only its own process, and Lock
-  forgets every approval. A stolen token is useless on its own.
+- Every new program needs the owner's approval (Touch ID or password), which names the
+  connecting program, its pid and the app it runs in. Approval covers that program (its path) in
+  that app until Keywright quits or the owner picks Forget approved agents; a lock keeps it,
+  because unlocking already takes Touch ID. A session that connected while locked asks at its
+  first tool call after unlocking. A session answers only its own process. A stolen token is
+  useless on its own: any other program still has to be approved.
 - The app is signed with the hardened runtime, so no other process can inject code into it
   (`DYLD_INSERT_LIBRARIES`) or attach a debugger and use its permissions.
 - Settings that affect safety (auto-lock limits, `refuseKeysTo`, `humanQuietMs`, the port) are
