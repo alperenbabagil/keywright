@@ -1,0 +1,32 @@
+[
+  {
+    "word": "Keep",
+    "start": 0,
+    "end": 0.58
+  },
+  {
+    "word": "your",
+    "start": 0.58,
+    "end": 0.8
+  },
+  {
+    "word": "agents",
+    "start": 0.8,
+    "end": 1.1
+  },
+  {
+    "word": "on",
+    "start": 1.1,
+    "end": 1.28
+  },
+  {
+    "word": "their",
+    "start": 1.28,
+    "end": 1.44
+  },
+  {
+    "word": "playground",
+    "start": 1.44,
+    "end": 1.96
+  }
+]

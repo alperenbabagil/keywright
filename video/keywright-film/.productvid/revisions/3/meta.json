@@ -1,0 +1,40 @@
+{
+  "n": 3,
+  "summary": "1: the opening card now lists Claude Code · Cursor · Codex · Windsurf · Gemini CLI under the hook line. 2: the line is now \"One bad prompt, and your Mac goes crazy.\" 3+4: the lock scene shows a menu bar: a cursor opens Keywright's menu-bar menu and clicks Lock (it changes to Locked / Unlock…), then \"Auto-lock after 15 min idle\" lights up on \"lock itself\". New line: \"Lock it from the menu bar, or let it lock itself, and nothing gets through.\" The dangerous requests bounce off after that. The film is now 44.5 s.",
+  "createdAt": "2026-11-09T10:51:36.996Z",
+  "files": [
+    "scene.html",
+    "scene.js",
+    "strings/en.json",
+    "timeline.json"
+  ],
+  "conversation": "c1",
+  "span": {
+    "start": 0,
+    "end": 44.5
+  },
+  "flags": [
+    {
+      "kind": "file",
+      "path": "meta",
+      "message": "meta changed (size, frame rate, duration or variants)"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_gone",
+      "message": "string \"vo_gone\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_lock",
+      "message": "string \"vo_lock\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "file",
+      "path": "scene.html <style>",
+      "message": "styles changed; they may affect elements outside the selection"
+    }
+  ],
+  "base": 2,
+  "message": "m4"
+}

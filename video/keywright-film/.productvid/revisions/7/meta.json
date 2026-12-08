@@ -1,0 +1,65 @@
+{
+  "n": 7,
+  "summary": "All big now, one after another, each on its own word: the claude terminal first (screencapture on 'watch'), then Codex on 'type' (keystroke into Passwords), then Cursor on 'and click' (its 'click Allow' command; the System Events prompt comes up over it and Allow lights on 'Allow'), then Antigravity's Agent Manager on 'itself' (task: uploading s.png to paste.sh), then Windsurf's Cascade (sending s.png by Mail). Each window is the terminal's size and they cascade, so the earlier ones stay visible behind. Gemini is replaced by Antigravity, also in the opening name list.",
+  "createdAt": "2026-11-09T11:15:01.394Z",
+  "files": [
+    "scene.html",
+    "scene.js",
+    "strings/en.json",
+    "timeline.json"
+  ],
+  "conversation": "c1",
+  "span": {
+    "start": 0,
+    "end": 44.5
+  },
+  "flags": [
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:win_gemini",
+      "message": "string \"win_gemini\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:gm_logo",
+      "message": "string \"gm_logo\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:gm_tips",
+      "message": "string \"gm_tips\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:gm_user",
+      "message": "string \"gm_user\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:gm_tool",
+      "message": "string \"gm_tool\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:gm_input",
+      "message": "string \"gm_input\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:gm_foot1",
+      "message": "string \"gm_foot1\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:gm_foot2",
+      "message": "string \"gm_foot2\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "file",
+      "path": "scene.html <style>",
+      "message": "styles changed; they may affect elements outside the selection"
+    }
+  ],
+  "base": 6,
+  "message": "m12"
+}

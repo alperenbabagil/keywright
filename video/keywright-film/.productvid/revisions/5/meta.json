@@ -1,0 +1,60 @@
+{
+  "n": 5,
+  "summary": "Got it: the windows now live on the Mac screen in the danger scene. Next to the claude terminal (now a bit narrower), four drawn windows pop in at 3.55–4.0 s in a 2×2 grid: Cursor and Windsurf as editors (file sidebar, code lines, an agent panel with orange/red lines), codex and gemini as terminals (prompt, orange agent lines, red bad lines, cursor). The Allow prompt moved to the middle so it sits over everything, like a real system prompt. The opening card is back to the plain name list (Claude Code · Cursor · Codex · Windsurf · Gemini CLI); tell me if you want it removed.",
+  "createdAt": "2026-11-09T11:06:56.355Z",
+  "files": [
+    "scene.html",
+    "scene.js",
+    "strings/en.json",
+    "timeline.json"
+  ],
+  "conversation": "c1",
+  "span": {
+    "start": 7.2,
+    "end": 7.2
+  },
+  "flags": [
+    {
+      "kind": "outside-span",
+      "path": "moves",
+      "message": "moves \"reveal\" at 0.95 s changed, outside 6.70 s–7.70 s"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:tool_1",
+      "message": "string \"tool_1\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:tool_2",
+      "message": "string \"tool_2\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:tool_3",
+      "message": "string \"tool_3\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:tool_4",
+      "message": "string \"tool_4\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:tool_5",
+      "message": "string \"tool_5\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:tool_prompt",
+      "message": "string \"tool_prompt\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "file",
+      "path": "scene.html <style>",
+      "message": "styles changed; they may affect elements outside the selection"
+    }
+  ],
+  "base": 4,
+  "message": "m8"
+}

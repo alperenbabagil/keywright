@@ -1,0 +1,339 @@
+{
+  "id": "c2",
+  "n": 2,
+  "title": "redesign this part. I want them one by",
+  "titleByUser": false,
+  "createdAt": "2026-11-09T11:17:17.833Z",
+  "updatedAt": "2026-11-09T11:35:22.040Z",
+  "seq": 9,
+  "messages": [
+    {
+      "id": "m13",
+      "from": "user",
+      "at": "2026-11-09T11:17:17.833Z",
+      "text": "",
+      "instructions": [
+        {
+          "n": 1,
+          "text": "redesign this part. I want them one by one sliding. But system permission stays",
+          "elements": [],
+          "span": {
+            "start": 3.1666666666666665,
+            "end": 8.833333333333334
+          }
+        }
+      ],
+      "seen": {
+        "version": 7,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T11:17:17.835Z",
+      "startRevision": 7
+    },
+    {
+      "id": "m14",
+      "at": "2026-11-09T11:18:54.071Z",
+      "from": "agent",
+      "text": "Redesigned: one big window at a time slides through the same slot (in from the right, out to the left): claude terminal (screencapture, 3.4–5.2 s), Codex on 'type' (keystroke into Passwords), Cursor on 'click' (its 'click Allow' command), Antigravity on 'itself' (uploading s.png), then Windsurf (mailing it). The system permission prompt stays on the right the whole time. Its app name follows the window (Terminal → Cursor → Antigravity → Windsurf; Codex runs in Terminal), and each agent clicks Allow for itself.",
+      "answers": "m13",
+      "flags": [
+        {
+          "kind": "outside-span",
+          "path": "tracks.perm",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.terminal",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.aw-codex",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.aw-cursor",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.aw-ag",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.aw-windsurf",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.pt-term",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.pt-cu",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.pt-ag",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.pt-ws",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.pi-term",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.pi-ide",
+          "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+        },
+        {
+          "kind": "file",
+          "path": "scene.html <style>",
+          "message": "styles changed; they may affect elements outside the selection"
+        }
+      ],
+      "version": 8
+    },
+    {
+      "id": "m15",
+      "at": "2026-11-09T11:20:25.728Z",
+      "from": "user",
+      "text": "too fast. Make it slower. Plus increase resolution. Draw realistic ai ides",
+      "instructions": [],
+      "seen": {
+        "version": 8,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T11:20:25.729Z",
+      "startRevision": 8
+    },
+    {
+      "id": "m16",
+      "at": "2026-11-09T11:26:04.325Z",
+      "from": "agent",
+      "text": "Slower: each app now has about 2 s (0.5 s slides), so this part runs 3.4–14.6 s and the film is 49.4 s. To keep it from going quiet, the line is split per app: 'It can watch your screen,' (Claude Code) / 'type anywhere,' (Codex) / 'and click Allow for itself.' (Cursor) / new: 'Then it sends what it sees, anywhere.' (Antigravity, Windsurf). Sharper: all five windows are now drawn at full size instead of being scaled up 2.3×. Realistic: Claude Code (welcome box, ⏺ Bash/Read tool lines, input box, 'bypass permissions on'), Codex (header box with approval: never / sandbox: danger-full-access, the highlighted › prompt, Working…), Cursor and Windsurf as full editors (activity bar, explorer, app.ts / mail.ts with code, Agent pane with a Run command card and Auto-run / Cascade with Write|Chat and Turbo auto-run), Antigravity Agent Manager (inbox, workspaces, task checklist, a browser preview uploading to paste.sh). Resolution: export can render at 2160p (4K); I'll use that when you ask for the MP4.",
+      "answers": "m15",
+      "flags": [
+        {
+          "kind": "file",
+          "path": "meta",
+          "message": "meta changed (size, frame rate, duration or variants)"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:d3a",
+          "message": "string \"d3a\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:d3b",
+          "message": "string \"d3b\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:d4a",
+          "message": "string \"d4a\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:d4b",
+          "message": "string \"d4b\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_danger",
+          "message": "string \"vo_danger\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cu_tab",
+          "message": "string \"cu_tab\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cu_btn",
+          "message": "string \"cu_btn\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cu_input",
+          "message": "string \"cu_input\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cu_mode",
+          "message": "string \"cu_mode\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ws_mode",
+          "message": "string \"ws_mode\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ws_step1",
+          "message": "string \"ws_step1\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ws_step2",
+          "message": "string \"ws_step2\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ws_input",
+          "message": "string \"ws_input\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cx_title",
+          "message": "string \"cx_title\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cx_dir",
+          "message": "string \"cx_dir\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cx_appr",
+          "message": "string \"cx_appr\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cx_user",
+          "message": "string \"cx_user\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cx_prompt",
+          "message": "string \"cx_prompt\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ag_ws",
+          "message": "string \"ag_ws\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ag_demo",
+          "message": "string \"ag_demo\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ag_s1",
+          "message": "string \"ag_s1\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ag_s2",
+          "message": "string \"ag_s2\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ag_s3",
+          "message": "string \"ag_s3\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:ag_input",
+          "message": "string \"ag_input\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_danger2",
+          "message": "string \"vo_danger2\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_danger3",
+          "message": "string \"vo_danger3\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_danger4",
+          "message": "string \"vo_danger4\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "file",
+          "path": "scene.html <style>",
+          "message": "styles changed; they may affect elements outside the selection"
+        }
+      ],
+      "version": 9
+    },
+    {
+      "id": "m17",
+      "at": "2026-11-09T11:34:51.742Z",
+      "from": "user",
+      "text": "",
+      "instructions": [
+        {
+          "n": 1,
+          "text": "Replace Terminal with codex",
+          "elements": [
+            "perm"
+          ],
+          "span": {
+            "start": 5.7,
+            "end": 6.15
+          },
+          "region": {
+            "x": 1185,
+            "y": 285,
+            "w": 546,
+            "h": 416,
+            "t": 6.966666666666667,
+            "pick": "element"
+          }
+        }
+      ],
+      "seen": {
+        "version": 9,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T11:34:51.744Z",
+      "startRevision": 9
+    },
+    {
+      "id": "m18",
+      "at": "2026-11-09T11:35:22.040Z",
+      "from": "agent",
+      "text": "Done: while Codex is in the slot (from its slide-in at about 5.95 s until Cursor at 7.95 s) the prompt reads “Codex” wants access to control “System Events”., with the >_ terminal icon. Claude Code keeps “Terminal”.",
+      "answers": "m17",
+      "flags": [
+        {
+          "kind": "outside-span",
+          "path": "tracks.pt-term",
+          "message": "a keyframe at 7.80 s changed, outside 5.20 s–7.47 s"
+        },
+        {
+          "kind": "outside-span",
+          "path": "tracks.pt-cx",
+          "message": "a keyframe at 0.00 s changed, outside 5.20 s–7.47 s"
+        }
+      ],
+      "version": 10
+    }
+  ]
+}

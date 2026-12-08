@@ -1,0 +1,98 @@
+{
+  "vo_hook": {
+    "hash": "651a74b719bbad39d83e82d5b6175ddc1f3b63608dc3be624215bd4f9db2153a",
+    "duration": 2.775,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_play": {
+    "hash": "07db09dd8e08a055709b92f426092d91cb2ea5e808f760894af4f528ed17307b",
+    "duration": 2.4,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_approve": {
+    "hash": "de10a2f29a3f5d5d50c37a97c3f8b1d79dff10c3219b64e4af598fd6b138c319",
+    "duration": 2.7,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_end": {
+    "hash": "b07ea691835fac0c06c5b0f1be784939958082e894c1a07c74bd4077a00e486e",
+    "duration": 3.2,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_unlock": {
+    "hash": "c90cfbde91b955bf4557009e1f2c49d176fdc7aaafbd85e3ae88e082c3de4a91",
+    "duration": 3.1,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_hand": {
+    "hash": "08beea800dc0eab0292983f07b9b44ebe11a3640120e3936eea61a7efdf0fde7",
+    "duration": 2.625,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_end1": {
+    "hash": "8a77ee91ac467002d70c13a9f3751300e8968533540956bb5d0ef7ad74b1a0ba",
+    "duration": 1.4,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_end2": {
+    "hash": "fd0a6b1b38b2c4801963dad8db6a2fa72e42978195f4e22a9b80369de943f43c",
+    "duration": 2.625,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_gone": {
+    "hash": "e5d50fa2ac0ef3d5cf0a5584fe1c851c1cb4cbc0655ace866ab561f1b7e3e2a6",
+    "duration": 3.15,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_lock": {
+    "hash": "09a3d90d66d54bba876a0b77cbcb4f7a4fb23262232d01c292ba7be5c10c165d",
+    "duration": 4.725,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_danger": {
+    "hash": "11760ea63541f8c63c75a0409a0903ce8eec4902d648b5d244d0f78b927bccc8",
+    "duration": 1.825,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_danger2": {
+    "hash": "d451b52c8287bf0774883687deeaa45b7e55bbb3f0cad1e8c24f9db05703c095",
+    "duration": 1.6,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_danger3": {
+    "hash": "9c4413266ed12a814699b9f5b7a00fa595f3dd1927a45c23833a8f9363bc2752",
+    "duration": 2.1,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_danger4": {
+    "hash": "7633bc85efb3e80caa71b9b0606d54e11d2a924e9fd45c3b315885a8df3fc5ce",
+    "duration": 2.5,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_work": {
+    "hash": "9d6c7dc4bdee0aaafdd1a264af295ee12b9e507eac2cf8d949d584a28e58b120",
+    "duration": 2.75,
+    "voice": "af_heart",
+    "speed": 1
+  },
+  "vo_work2": {
+    "hash": "fd01be5185aa43d48a9865c437e9e6112a87a006991ab85ed0ab90071502ce78",
+    "duration": 2.05,
+    "voice": "af_heart",
+    "speed": 1
+  }
+}

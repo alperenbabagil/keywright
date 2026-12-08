@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keywright film</title>
+<style>
+  /* tokens: every colour of the film, light first, dark under data-theme */
+  :root {
+    --page: #0e1018;
+    --paper: #eef0f6;
+    --ink: #161a24;
+    --muted: #5d6475;
+    --accent: #3b5bdb;
+    --danger: #e03131;
+    --ok: #2f9e44;
+    --mac-body: #1d1f26;
+    --mac-edge: #3a3d48;
+    --mac-shadow: rgba(20, 24, 40, .38);
+    --alu: #c9ccd3;
+    --alu-dark: #a3a7b0;
+    --shoe: #e8590c;
+    --leg: #2b2e36;
+    --leg-back: #4a4e58;
+    --shoe-sole: #f8f9fa;
+    --wall-a: #4c6ef5;
+    --wall-b: #15aabf;
+    --bar: rgba(246, 247, 250, .80);
+    --bar-ink: #1b1d22;
+    --win-edge: rgba(0, 0, 0, .14);
+    --win-shadow: rgba(10, 14, 30, .35);
+    --title: #e9eaee;
+    --title-ink: #6a707c;
+    --dot-r: #ff5f57;
+    --dot-y: #febc2e;
+    --dot-g: #28c840;
+    --term: #1c1e24;
+    --term-ink: #e6e8ee;
+    --term-dim: #8a90a0;
+    --term-bad: #ff8787;
+    --term-agent: #ffa94d;
+    --sheet: rgba(246, 246, 248, .99);
+    --sheet-ink: #16181d;
+    --btn: #ffffff;
+    --btn-edge: rgba(0, 0, 0, .16);
+    --btn-hi: #2f6fed;
+    --btn-hi-ink: #ffffff;
+    --rage: #ff0a2a;
+    --eye: #ffffff;
+    --pupil: #111111;
+    --room-wall: #e9e3d8;
+    --room-wall-low: #ddd5c6;
+    --base: #c8bda9;
+    --floor: #b98b5e;
+    --floor-line: #a7794d;
+    --desk: #8a5a36;
+    --desk-top: #a06a42;
+    --frame: #fbfaf7;
+    --frame-edge: #d6cfc2;
+    --sky-a: #74c0fc;
+    --sky-b: #d0ebff;
+    --cloud: #ffffff;
+    --hill: #69db7c;
+    --hill-b: #40c057;
+    --pot: #d9480f;
+    --leaf: #37b24d;
+    --sand: #fff3bf;
+    --fence: #f08c00;
+    --bot-a: #4dabf7;
+    --bot-b: #b197fc;
+    --bot-c: #63e6be;
+    --bot-ink: #1b1d22;
+    --card: #ffffff;
+    --card-ink: #16181d;
+    --card-edge: rgba(0, 0, 0, .12);
+    --beam: #3b5bdb;
+    --lock: #f59f00;
+    --hook-sub: #b4bac8;
+    --surf: #2ec4a6;
+    --ide-bg: #1f2023;
+    --ide-side: #18191b;
+    --ide-edge: #303136;
+    --ide-ink: #d6d7dc;
+    --ide-dim: #8d8f97;
+    --syn-fn: #dcdcaa;
+    --syn-com: #6a9955;
+    --gem-a: #4796e3;
+    --gem-b: #9177c7;
+    --gem-c: #ca6673;
+  }
+  :root[data-theme="dark"] {
+    --page: #000;
+    --paper: #12141c;
+    --ink: #eef0f6;
+    --muted: #a2a8b8;
+    --accent: #7c95ff;
+    --danger: #ff6b6b;
+    --ok: #69db7c;
+    --mac-body: #0b0c10;
+    --mac-edge: #4a4d58;
+    --mac-shadow: rgba(0, 0, 0, .65);
+    --alu: #868e96;
+    --alu-dark: #5c636a;
+    --shoe: #f76707;
+    --leg: #ced4da;
+    --leg-back: #9aa0aa;
+    --shoe-sole: #dee2e6;
+    --wall-a: #364fc7;
+    --wall-b: #0b7285;
+    --bar: rgba(30, 32, 40, .80);
+    --bar-ink: #f1f2f5;
+    --win-edge: rgba(255, 255, 255, .14);
+    --win-shadow: rgba(0, 0, 0, .6);
+    --title: #33353d;
+    --title-ink: #a0a6b2;
+    --dot-r: #ff5f57;
+    --dot-y: #febc2e;
+    --dot-g: #28c840;
+    --term: #15161a;
+    --term-ink: #e6e8ee;
+    --term-dim: #8a90a0;
+    --term-bad: #ff8787;
+    --term-agent: #ffa94d;
+    --sheet: rgba(44, 46, 54, .99);
+    --sheet-ink: #f1f2f5;
+    --btn: #4a4d58;
+    --btn-edge: rgba(255, 255, 255, .14);
+    --btn-hi: #2f6fed;
+    --btn-hi-ink: #ffffff;
+    --rage: #ff2d45;
+    --eye: #ffffff;
+    --pupil: #111111;
+    --room-wall: #2b2f3a;
+    --room-wall-low: #252832;
+    --base: #3a3f4c;
+    --floor: #5c4330;
+    --floor-line: #4d3727;
+    --desk: #4a3020;
+    --desk-top: #5e3d28;
+    --frame: #3d424f;
+    --frame-edge: #2a2e38;
+    --sky-a: #1c2a4a;
+    --sky-b: #3b4f7a;
+    --cloud: #8e9bb5;
+    --hill: #2b8a3e;
+    --hill-b: #237032;
+    --pot: #a63a0c;
+    --leaf: #2f9e44;
+    --sand: #3d3826;
+    --fence: #f59f00;
+    --bot-a: #4dabf7;
+    --bot-b: #b197fc;
+    --bot-c: #63e6be;
+    --bot-ink: #101114;
+    --card: #2c2f38;
+    --card-ink: #f1f2f5;
+    --card-edge: rgba(255, 255, 255, .14);
+    --beam: #7c95ff;
+    --lock: #fcc419;
+    --hook-sub: #8a90a0;
+    --surf: #2ec4a6;
+    --ide-bg: #1f2023;
+    --ide-side: #18191b;
+    --ide-edge: #303136;
+    --ide-ink: #d6d7dc;
+    --ide-dim: #8d8f97;
+    --syn-fn: #dcdcaa;
+    --syn-com: #6a9955;
+    --gem-a: #5aa6f0;
+    --gem-b: #a28be0;
+    --gem-c: #e07a88;
+  }
+  html, body { margin: 0; background: var(--page); }
+  #stage { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  .accent { font-style: normal; color: var(--accent); }
+  .abs, .wrap { position: absolute; }
+
+  /* ---------------- act 1: the room (world px) ---------------- */
+  #main { position: absolute; inset: 0; }
+  .rm { position: absolute; }
+  #sky { left: 2800px; top: -100px; width: 1400px; height: 1200px; z-index: 0; overflow: hidden;
+    background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); }
+  #sky .cloud { position: absolute; background: var(--cloud); border-radius: 999px; }
+  #sky .hill { position: absolute; border-radius: 50% 50% 0 0; }
+  .wallp { z-index: 2; background: var(--room-wall); }
+  #wall-top { left: -3600px; top: -2400px; width: 10800px; height: 2300px; }
+  #wall-left { left: -3600px; top: -100px; width: 6400px; height: 1600px; }
+  #wall-right { left: 4200px; top: -100px; width: 3000px; height: 1600px; }
+  #wainscot { left: -3600px; top: 1100px; width: 10800px; height: 400px; z-index: 3; background: var(--room-wall-low); }
+  #baseboard { left: -3600px; top: 1460px; width: 10800px; height: 40px; z-index: 3; background: var(--base); }
+  #frame { left: 2770px; top: -130px; width: 1460px; height: 1260px; z-index: 3; box-sizing: border-box;
+    border: 30px solid var(--frame); box-shadow: 0 0 0 4px var(--frame-edge); }
+  #sill { left: 2730px; top: 1100px; width: 1540px; height: 46px; z-index: 3; background: var(--frame); box-shadow: 0 6px 0 var(--frame-edge); }
+  #floor { left: -3600px; top: 1500px; width: 10800px; height: 1600px; z-index: 3;
+    background: repeating-linear-gradient(90deg, var(--floor) 0 236px, var(--floor-line) 236px 240px); }
+  #desk-top { left: -300px; top: 910px; width: 2520px; height: 44px; z-index: 4; background: var(--desk-top); border-radius: 6px; }
+  #desk-front { left: -260px; top: 954px; width: 2440px; height: 70px; z-index: 4; background: var(--desk); }
+  .desk-leg { top: 1024px; width: 64px; height: 476px; z-index: 4; background: var(--desk); }
+  #plant { left: 1760px; top: 640px; width: 220px; height: 270px; z-index: 4; }
+
+  /* the Mac robot: #bot moves through the room; #bot-body rises on its legs */
+  #bot { position: absolute; left: 372px; top: 60px; width: 1176px; height: 850px; z-index: 5; transform-origin: 50% 100%; }
+  #bot.behind { z-index: 1; }
+  #bot-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
+  #mac { position: absolute; left: 0; top: 0; padding: 18px; border-radius: 26px; background: var(--mac-body);
+    box-shadow: 0 0 0 2px var(--mac-edge) inset, 0 40px 90px -30px var(--mac-shadow); }
+  #neck { position: absolute; left: 528px; top: 748px; width: 120px; height: 84px; background: var(--alu-dark); }
+  #foot { position: absolute; left: 418px; top: 828px; width: 340px; height: 22px; border-radius: 6px 6px 3px 3px; background: var(--alu); }
+  /* legs hang from the hips (bot-body y 840); scene.js bends them: thigh 260, shin 230, sole 35 below the ankle */
+  .leg-w { position: absolute; top: 840px; width: 80px; height: 0; transform-origin: 40px 0; transform: scaleY(0); }
+  #leg-l-w { left: 508px; }
+  #leg-r-w { left: 588px; }
+  .leg { position: absolute; left: 0; top: 0; width: 80px; transform-origin: 40px 0; }
+  .leg .thigh { position: absolute; left: 0; top: -40px; width: 80px; height: 340px; border-radius: 40px; background: var(--leg); }
+  .shin { position: absolute; left: 0; top: 260px; width: 80px; transform-origin: 40px 0; }
+  .shin i { position: absolute; left: 4px; top: -36px; width: 72px; height: 290px; border-radius: 36px; background: var(--leg); }
+  .shin b { position: absolute; left: -15px; top: 195px; width: 170px; height: 70px; border-radius: 34px 60px 16px 20px; background: var(--shoe);
+    box-shadow: inset 0 -16px 0 var(--shoe-sole); transform-origin: 55px 35px; }
+  #leg-r-w .thigh, #leg-r-w .shin i { background: var(--leg-back); }
+
+  #screen { position: relative; width: 1140px; height: 712px; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(135deg, var(--wall-a), var(--wall-b)); }
+  #menubar { left: 0; right: 0; top: 0; height: 30px; background: var(--bar); color: var(--bar-ink);
+    display: flex; align-items: center; gap: 22px; padding: 0 16px; font-size: 15px; box-sizing: border-box; }
+  #menubar b { font-weight: 700; }
+  #menubar .right { margin-left: auto; }
+  .window { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--win-edge), 0 24px 50px -16px var(--win-shadow); }
+  .titlebar { height: 34px; background: var(--title); display: flex; align-items: center; padding: 0 14px; gap: 8px;
+    font-size: 14px; color: var(--title-ink); position: relative; }
+  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .titlebar i:nth-child(1) { background: var(--dot-r); }
+  .titlebar i:nth-child(2) { background: var(--dot-y); }
+  .titlebar i:nth-child(3) { background: var(--dot-g); }
+  .titlebar span { position: absolute; left: 0; right: 0; text-align: center; }
+  /* ide:start — the five agents' windows, native size (680 x 591), sliding through one slot */
+  #terminal, .aw-w { left: 34px; top: 58px; width: 680px; height: 591px; }
+  .aw-w { position: absolute; }
+  #term-body, .cx { position: relative; height: 557px; background: var(--term); padding: 16px 20px; box-sizing: border-box;
+    font: 500 16px/24px "SF Mono", Menlo, ui-monospace, monospace; color: var(--term-ink); }
+  #term-body > div, .cx > div { white-space: pre; overflow: hidden; }
+  .gap { height: 12px; }
+  .b { font-weight: 700; }
+  .cc-welcome { border: 1.5px solid var(--term-agent); border-radius: 8px; padding: 8px 14px; margin-bottom: 14px; font-size: 14px; line-height: 21px; }
+  .cc-in { position: absolute; left: 20px; right: 20px; bottom: 46px; border: 1.5px solid var(--term-dim); border-radius: 8px; padding: 6px 12px; }
+  .cc-cur { display: inline-block; width: 10px; height: 20px; margin-left: 8px; vertical-align: -4px; background: var(--term-ink); }
+  .cc-mode { position: absolute; left: 22px; bottom: 16px; font-size: 14px; }
+  .cx { font-size: 15px; line-height: 22px; }
+  .cx-box { border: 1.5px solid var(--term-dim); border-radius: 6px; padding: 8px 14px; margin-bottom: 12px; }
+  .cx-u { background: var(--mac-edge); margin: 0 -20px; padding: 4px 20px; }
+  .cx-in { position: absolute; left: 20px; right: 20px; bottom: 44px; border: 1.5px solid var(--mac-edge); border-radius: 6px; padding: 7px 12px; }
+  .cx-keys { position: absolute; left: 22px; bottom: 14px; font-size: 13px; }
+  /* editors: activity bar, explorer, editor, agent pane, status bar */
+  .ide { position: relative; display: flex; height: 557px; background: var(--ide-bg); color: var(--ide-ink);
+    font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+  .ide .dim, .agm .dim { color: var(--ide-dim); }
+  .ide .agent, .agm .agent { color: var(--term-agent); }
+  .ide .ok { color: var(--ok); }
+  .act { width: 40px; background: var(--ide-side); padding-top: 12px; box-sizing: border-box; border-right: 1px solid var(--ide-edge); }
+  .act i { display: block; width: 18px; height: 18px; margin: 0 auto 18px; border-radius: 5px; border: 2px solid var(--ide-dim); box-sizing: border-box; }
+  .act i.on { border-color: var(--ide-ink); }
+  .exp { width: 138px; background: var(--ide-side); border-right: 1px solid var(--ide-edge); font-size: 12px; }
+  .exp-h { padding: 9px 14px 6px; font-size: 11px; letter-spacing: .06em; color: var(--ide-dim); }
+  .exp-p { padding: 3px 8px; font-weight: 700; font-size: 11px; }
+  .exp-r { padding: 3px 0; white-space: nowrap; }
+  .exp-r.on { background: var(--ide-edge); }
+  .ed { width: 232px; border-right: 1px solid var(--ide-edge); overflow: hidden; }
+  .tabs { height: 32px; background: var(--ide-side); border-bottom: 1px solid var(--ide-edge); display: flex; }
+  .tab { padding: 8px 14px; font-size: 12px; }
+  .tab.on { background: var(--ide-bg); border-top: 2px solid var(--btn-hi); }
+  .code { padding-top: 8px; font: 11.5px/20px "SF Mono", Menlo, ui-monospace, monospace; }
+  .ln { white-space: pre; }
+  .ln b { display: inline-block; width: 30px; padding-right: 10px; text-align: right; font-weight: 400; color: var(--ide-dim); }
+  .ln .fn { color: var(--syn-fn); }
+  .ln .com { color: var(--syn-com); }
+  .pane { position: relative; flex: 1; padding: 10px 12px; box-sizing: border-box; overflow: hidden; }
+  .p-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .bubble { padding: 7px 10px; border-radius: 9px; background: var(--ide-edge); margin-bottom: 9px; }
+  .bubble.right { margin-left: 120px; }
+  .say { margin-bottom: 9px; }
+  .small { font-size: 12px; margin-bottom: 6px; }
+  .icard { border: 1px solid var(--ide-edge); border-radius: 9px; padding: 8px 10px; margin-bottom: 9px; background: var(--ide-side); }
+  .card-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-weight: 600; }
+  .card-f { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; }
+  .mono { font: 11px/16px "SF Mono", Menlo, ui-monospace, monospace; white-space: normal; word-break: break-all; }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 6px; background: var(--ide-edge); font-size: 12px; }
+  .bad-chip { background: color-mix(in oklab, var(--term-bad) 22%, transparent); color: var(--term-bad); }
+  .btn { padding: 2px 10px; border-radius: 6px; background: var(--btn-hi); color: var(--btn-hi-ink); font-weight: 600; }
+  .p-in { position: absolute; left: 12px; right: 12px; bottom: 32px; border: 1px solid var(--ide-edge); border-radius: 10px; padding: 8px 10px; background: var(--ide-side); }
+  .chips { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  .send { margin-left: auto; width: 22px; height: 22px; border-radius: 50%; background: var(--ide-ink); color: var(--ide-bg); text-align: center; line-height: 22px; font-size: 12px; font-weight: 700; }
+  .sbar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; display: flex; gap: 16px; align-items: center; padding: 0 12px;
+    font-size: 11.5px; background: var(--acc); color: var(--btn-hi-ink); }
+  .ws .seg { display: inline-flex; border: 1px solid var(--ide-edge); border-radius: 7px; overflow: hidden; font-size: 12px; }
+  .ws .seg span { padding: 1px 9px; }
+  .ws .seg .on { background: var(--surf); color: var(--term); font-weight: 600; }
+  .ws .bubble { border-left: 3px solid var(--surf); }
+  .ws .p-in { border-color: var(--surf); }
+  /* Antigravity Agent Manager */
+  .agm { position: relative; display: flex; height: 557px; background: var(--ide-bg); color: var(--ide-ink); font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+  .ag-side { width: 176px; background: var(--ide-side); border-right: 1px solid var(--ide-edge); padding: 12px 10px; box-sizing: border-box; }
+  .ag-side > .b { margin-bottom: 10px; }
+  .ag-new { padding: 6px 9px; border-radius: 8px; background: var(--gem-a); color: var(--btn-hi-ink); font-weight: 600; margin-bottom: 12px; }
+  .ag-r { display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 7px; }
+  .ag-r.on { background: var(--ide-edge); }
+  .ag-n { margin-left: auto; padding: 0 6px; border-radius: 8px; background: var(--gem-a); color: var(--btn-hi-ink); font-size: 11px; }
+  .ag-h { margin: 12px 0 4px; padding-left: 8px; font-size: 11px; letter-spacing: .05em; color: var(--ide-dim); }
+  .ag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--term-agent); }
+  .ag-main { position: relative; flex: 1; padding: 12px 14px; }
+  .ag-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .ag-chip { background: color-mix(in oklab, var(--gem-a) 25%, transparent); color: var(--gem-a); }
+  .ag-link { margin-left: auto; color: var(--gem-a); font-size: 12px; }
+  .ag-bar { display: flex; align-items: center; gap: 5px; margin-bottom: 7px; }
+  .ag-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--ide-dim); }
+  .ag-url { margin-left: 8px; padding: 1px 10px; border-radius: 6px; background: var(--ide-bg); font-size: 11.5px; flex: 1; }
+  .ag-page { background: var(--ide-bg); border-radius: 6px; padding: 10px; margin-bottom: 6px; }
+  .ag-prog { height: 8px; border-radius: 4px; background: var(--ide-edge); overflow: hidden; }
+  .ag-prog i { display: block; width: 64%; height: 100%; background: var(--term-bad); }
+  .agm .p-in { bottom: 14px; left: 14px; right: 14px; }
+  /* ide:end */
+  .dim { color: var(--term-dim); }
+  .bad { color: var(--term-bad); }
+  .agent { color: var(--term-agent); }
+
+  /* the permission prompt the agent clicks through */
+  #perm-w { left: 728px; top: 150px; }
+  #perm .ico, #perm .t { display: grid; }
+  #perm .ico > span, #perm .t > span { grid-area: 1 / 1; }
+  #perm { width: 390px; background: var(--sheet); color: var(--sheet-ink); border-radius: 14px; padding: 22px 22px 18px;
+    box-sizing: border-box; box-shadow: 0 0 0 1px var(--win-edge), 0 30px 70px -20px var(--win-shadow); text-align: center; }
+  #perm .ico { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 14px; background: var(--term); color: var(--term-ink);
+    font: 700 24px/64px "SF Mono", Menlo, monospace; }
+  #perm .t { font-size: 21px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+  #perm .b { font-size: 16px; line-height: 1.4; margin-bottom: 16px; }
+  #perm .btns { display: flex; gap: 10px; }
+  #perm .btns div { flex: 1; font-size: 18px; padding: 7px 0; border-radius: 7px; background: var(--btn); box-shadow: 0 0 0 1px var(--btn-edge); position: relative; }
+  #perm .btns .hl { position: absolute; inset: 0; border-radius: 7px; background: var(--btn-hi); opacity: var(--lit, 0); }
+  #perm .btns .lbl { position: relative; color: color-mix(in oklab, var(--sheet-ink), var(--btn-hi-ink) calc(var(--lit, 0) * 100%)); }
+
+  /* the monster face on the screen */
+  #rage { left: 0; top: 0; width: 1140px; height: 712px; background: color-mix(in oklab, var(--rage) 62%, transparent); }
+  #face { left: 0; top: 0; width: 1140px; height: 712px; }
+
+  /* ---------------- act 2: the playground (world px, camera back at 960,540) ---------------- */
+  #play { position: absolute; inset: 0; }
+  #yard { left: 110px; top: 150px; width: 660px; height: 640px; box-sizing: border-box; border-radius: 34px;
+    background: var(--sand); border: 10px dashed var(--fence); }
+  #yard-tag { left: 140px; top: 90px; font-size: 40px; font-weight: 750; color: var(--fence); }
+  .bot-w { position: absolute; width: 150px; height: 170px; transform-origin: 50% 100%; }
+  .agentbot { width: 150px; height: 170px; display: block; }
+  .agentbot .happy { opacity: 0; }
+  .glad .agentbot .happy { opacity: 1; }
+  .glad .agentbot .plain { opacity: 0; }
+  #b1-w { left: 180px; top: 270px; }
+  #b2-w { left: 430px; top: 330px; }
+  #b3-w { left: 250px; top: 540px; }
+  #gatebar { left: 752px; top: 350px; width: 28px; height: 380px; border-radius: 14px; background: var(--danger); transform-origin: 50% 0; }
+  #kw-w { left: 810px; top: 360px; width: 200px; }
+  #kw-icon-big { width: 200px; height: 200px; display: block; }
+  #kw-name { left: 760px; top: 572px; width: 300px; text-align: center; font-size: 44px; font-weight: 750; }
+  #padlock { left: 952px; top: 470px; width: 96px; height: 110px; transform-origin: 50% 100%; }
+  #fp-badge { left: 846px; top: 168px; width: 128px; height: 128px; border-radius: 50%; background: var(--card);
+    box-shadow: 0 0 0 4px var(--card-edge), 0 20px 40px -14px var(--win-shadow); }
+  #fp-badge svg { position: absolute; left: 22px; top: 22px; width: 84px; height: 84px; color: var(--danger);
+    transform: scale(calc(1 + var(--pulse, 0) * .14)); }
+  #fp-ok { left: 0; top: 0; width: 128px; height: 128px; border-radius: 50%; background: var(--ok); color: var(--card);
+    font-size: 80px; font-weight: 800; line-height: 128px; text-align: center; }
+  #beam { left: 1030px; top: 452px; width: 200px; height: 16px; transform-origin: 0 50%;
+    background: repeating-linear-gradient(90deg, var(--beam) 0 26px, transparent 26px 40px); border-radius: 8px; }
+
+  #mini { left: 1240px; top: 200px; }
+  #mini-mac { padding: 12px; border-radius: 20px; background: var(--mac-body); box-shadow: 0 0 0 2px var(--mac-edge) inset, 0 30px 60px -24px var(--mac-shadow); }
+  #mini-screen { position: relative; width: 560px; height: 350px; border-radius: 8px; overflow: hidden;
+    background: linear-gradient(135deg, var(--wall-a), var(--wall-b)); }
+  #mini-neck { margin: 0 auto; width: 90px; height: 60px; background: var(--alu-dark); }
+  #mini-foot { margin: 0 auto; width: 250px; height: 16px; border-radius: 5px; background: var(--alu); }
+  /* the work: a sign-up form in an app on the little Mac */
+  #mapp { left: 90px; top: 26px; width: 380px; height: 298px; background: var(--card); color: var(--card-ink); }
+  #ma-form { padding: 18px 28px 0; }
+  .ma-h { font-size: 27px; font-weight: 750; margin-bottom: 14px; }
+  .ma-l { font-size: 22px; font-weight: 600; opacity: .6; margin-bottom: 6px; }
+  .ma-f { height: 46px; box-sizing: border-box; border-radius: 9px; padding: 0 12px; display: flex; align-items: center;
+    font-size: 23px; font-weight: 550; margin-bottom: 20px;
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--card-edge), var(--beam) calc(var(--lit, 0) * 100%)); }
+  #ma-typed { display: inline-block; overflow: hidden; white-space: nowrap; max-width: calc(var(--typed, 0) * 6.2em); }
+  #ma-caret { display: block; width: 2px; height: 26px; margin-left: 1px; background: var(--beam); opacity: var(--lit, 0); }
+  .ma-btn { height: 48px; border-radius: 10px; background: var(--beam); color: var(--btn-hi-ink); font-size: 23px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; filter: brightness(calc(1 - var(--lit, 0) * .18)); }
+  #ma-done { left: 0; right: 0; top: 34px; bottom: 0; background: var(--card); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; font-size: 27px; font-weight: 750; }
+  .ma-ok { width: 84px; height: 84px; border-radius: 50%; background: var(--ok); color: var(--card); font-size: 54px; font-weight: 800;
+    line-height: 84px; text-align: center; }
+  /* "sees": a viewfinder and a sweep over the screen */
+  #mview { inset: 10px; }
+  #mview i { position: absolute; width: 46px; height: 46px; border: 0 solid var(--beam); }
+  #mview i:nth-child(1) { left: 0; top: 0; border-width: 6px 0 0 6px; border-top-left-radius: 10px; }
+  #mview i:nth-child(2) { right: 0; top: 0; border-width: 6px 6px 0 0; border-top-right-radius: 10px; }
+  #mview i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 6px 6px; border-bottom-left-radius: 10px; }
+  #mview i:nth-child(4) { right: 0; bottom: 0; border-width: 0 6px 6px 0; border-bottom-right-radius: 10px; }
+  #msweep { left: 0; right: 0; top: -40px; height: 40px;
+    background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--beam), transparent 55%)); border-bottom: 3px solid var(--beam); }
+  #mcursor { left: 330px; top: 300px; width: 34px; height: 40px; }
+
+  .card { position: absolute; background: var(--card); color: var(--card-ink); border-radius: 18px; padding: 16px 22px;
+    box-shadow: 0 0 0 2px var(--card-edge), 0 18px 40px -14px var(--win-shadow); white-space: pre-line;
+    font-size: 36px; font-weight: 650; line-height: 1.2; }
+  #note { left: 360px; top: 190px; width: 360px; box-sizing: border-box; }
+  #result { left: 1360px; top: 300px; }
+  #note-b { left: 130px; top: 148px; }
+  #result-b { left: 1360px; top: 410px; }
+  #result .accent, #result-b .accent { color: var(--ok); }
+  .bad-note { width: 320px; box-sizing: border-box; left: 215px; }
+  #note2 { top: 360px; }
+  #note3 { top: 480px; }
+  #note4 { top: 600px; }
+  .nx { left: 270px; top: -30px; width: 72px; height: 72px; border-radius: 50%; background: var(--danger); color: var(--card);
+    font-size: 48px; font-weight: 800; line-height: 72px; text-align: center; }
+
+  /* the Mac's menu bar with Keywright's menu (lock beat) */
+  #pmenubar { left: 0; top: -20px; width: 1920px; height: 84px; box-sizing: border-box; padding: 20px 36px 0; display: flex;
+    align-items: center; justify-content: flex-end; gap: 30px; background: var(--sheet); color: var(--sheet-ink);
+    box-shadow: 0 2px 0 var(--card-edge); font-size: 36px; font-weight: 600; }
+  #mb-kw { width: 50px; height: 50px; display: block; border-radius: 10px; }
+  #kwmenu { left: 1150px; top: 74px; width: 720px; box-sizing: border-box; padding: 12px; border-radius: 18px;
+    background: var(--sheet); color: var(--sheet-ink); transform-origin: 85% 0;
+    box-shadow: 0 0 0 2px var(--card-edge), 0 30px 60px -20px var(--win-shadow); }
+  #kwmenu .mh { padding: 8px 20px 14px; font-size: 36px; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--card-edge); margin-bottom: 8px; }
+  #kwmenu .mi { position: relative; display: flex; justify-content: space-between; padding: 12px 20px; font-size: 40px; font-weight: 600; }
+  #kwmenu .mi .hl { position: absolute; inset: 0; border-radius: 10px; background: var(--btn-hi); opacity: var(--lit, 0); }
+  #kwmenu .mi span { position: relative; color: color-mix(in oklab, var(--sheet-ink), var(--btn-hi-ink) calc(var(--lit, 0) * 100%)); }
+  #kwmenu .mh, #kwmenu .stk { display: grid; }
+  #kwmenu .mh > span, #kwmenu .stk > span { grid-area: 1 / 1; }
+  #pcursor { left: 0; top: 0; width: 44px; height: 52px; }
+
+  /* ---------------- overlay ---------------- */
+  #hookcard { position: absolute; inset: 0; background: var(--page); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; }
+  #hook-tools { font-size: 46px; font-weight: 650; color: var(--hook-sub); letter-spacing: -.01em; }
+  #hook-text { font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-align: center; color: var(--paper);
+    white-space: pre-line; }
+  #hook-text .accent { color: var(--danger); }
+  .pv-tap { background: color-mix(in oklab, var(--accent) 40%, transparent); box-shadow: 0 0 0 3px var(--accent); }
+  .pv-caption { font-size: 54px; font-weight: 750; line-height: 1.12; letter-spacing: -.02em; max-width: 1500px;
+    box-sizing: border-box; padding: .2em .5em; border-radius: .3em; background: var(--pv-backdrop-base, var(--paper)); color: var(--ink); }
+  #endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
+  #end-icon { width: 170px; height: 170px; }
+  .title { font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .tagline { font-size: 54px; color: var(--muted); font-weight: 650; }
+  .url { font-size: 36px; color: var(--muted); font-family: "SF Mono", Menlo, ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="main">
+      <!-- the room: sky behind the window, wall pieces around it, floor, desk -->
+      <div id="sky" class="rm">
+        <div class="cloud" style="left: 160px; top: 160px; width: 360px; height: 110px"></div>
+        <div class="cloud" style="left: 820px; top: 300px; width: 280px; height: 90px"></div>
+        <div class="hill" style="left: -200px; top: 860px; width: 1100px; height: 700px; background: var(--hill)"></div>
+        <div class="hill" style="left: 600px; top: 930px; width: 1200px; height: 700px; background: var(--hill-b)"></div>
+      </div>
+      <div id="wall-top" class="rm wallp"></div>
+      <div id="wall-left" class="rm wallp"></div>
+      <div id="wall-right" class="rm wallp"></div>
+      <div id="wainscot" class="rm"></div>
+      <div id="baseboard" class="rm"></div>
+      <div id="frame" class="rm"></div>
+      <div id="sill" class="rm"></div>
+      <div id="floor" class="rm"></div>
+      <div id="desk-top" class="rm"></div>
+      <div id="desk-front" class="rm"></div>
+      <div class="rm desk-leg" style="left: -200px"></div>
+      <div class="rm desk-leg" style="left: 2060px"></div>
+      <svg id="plant" class="rm" viewBox="0 0 220 270">
+        <path d="M110 150 C60 120 30 60 50 20 C90 40 110 90 110 150 Z" fill="var(--leaf)"/>
+        <path d="M110 150 C150 110 190 80 200 30 C150 40 120 90 110 150 Z" fill="var(--leaf)"/>
+        <path d="M110 160 C80 130 20 120 0 90 C50 80 100 110 110 160 Z" fill="var(--leaf)"/>
+        <path d="M50 150 H170 L155 270 H65 Z" fill="var(--pot)"/>
+      </svg>
+
+      <div id="bot">
+        <div id="bot-body">
+          <div id="leg-r-w" class="leg-w"><div id="leg-r" class="leg"><i class="thigh"></i><div id="shin-r" class="shin"><i></i><b id="shoe-r"></b></div></div></div>
+          <div id="leg-l-w" class="leg-w"><div id="leg-l" class="leg"><i class="thigh"></i><div id="shin-l" class="shin"><i></i><b id="shoe-l"></b></div></div></div>
+          <div id="neck"></div>
+          <div id="foot"></div>
+          <div id="mac">
+            <div id="screen" data-pv-checks="off">
+              <div id="menubar" class="abs">
+                <b data-str="mb_app"></b><span data-str="mb_1"></span><span data-str="mb_2"></span><span data-str="mb_3"></span>
+                <span class="right" data-str="mb_clock"></span>
+              </div>
+              <div id="terminal" class="window abs"><div class="titlebar"><i></i><i></i><i></i><span data-str="term_title"></span></div><div id="term-body"><div class="cc-welcome"><div class="agent" data-str="cc_w1"></div><div class="dim" data-str="cc_w2"></div><div class="dim" data-str="cc_w3"></div></div><div data-str="d0"></div><div class="gap"></div><div data-str="cc_say"></div><div id="d1a" class="agent" data-str="d1a"></div><div id="d1b" class="dim" data-str="d1b"></div><div id="d2a" class="agent" data-str="d2a"></div><div id="d2b" class="dim" data-str="d2b"></div><div id="cc-spin" class="agent" data-str="cc_spin"></div><div class="cc-in"><span data-str="cc_in"></span><b class="cc-cur"></b></div><div class="bad cc-mode" data-str="cc_mode"></div></div></div>
+              <div id="aw-codex" class="aw-w window"><div class="titlebar"><i></i><i></i><i></i><span data-str="win_codex"></span></div><div class="cx"><div class="cx-box"><div class="b" data-str="cx_t"></div><div class="dim" data-str="cx_m"></div><div class="dim" data-str="cx_d"></div><div class="bad" data-str="cx_a"></div><div class="bad" data-str="cx_s"></div></div><div class="dim" data-str="cx_tip"></div><div class="gap"></div><div class="cx-u" data-str="cx_u"></div><div data-str="cx_say"></div><div id="cx-ran" class="agent" data-str="cx_ran"></div><div id="cx-ran2" class="agent" data-str="cx_ran2"></div><div id="cx-out" class="bad" data-str="cx_out"></div><div id="cx-work" class="dim" data-str="cx_work"></div><div class="cx-in"><div class="dim" data-str="cx_in"></div></div><div class="dim cx-keys" data-str="cx_keys"></div></div></div>
+              <div id="aw-cursor" class="aw-w window"><div class="titlebar"><i></i><i></i><i></i><span data-str="cu_title"></span></div><div class="ide"><div class="act"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="exp"><div class="exp-h" data-str="ex_head"></div><div class="exp-p"><span data-str="tri"></span><span data-str="ex_proj"></span></div><div class="exp-r" style="padding-left:14px"><span data-str="tri"></span><span data-str="ex_src"></span></div><div class="exp-r on" style="padding-left:28px"><span data-str="ex_f1"></span></div><div class="exp-r" style="padding-left:28px"><span data-str="ex_f2"></span></div><div class="exp-r" style="padding-left:28px"><span data-str="ex_f3"></span></div><div class="exp-r" style="padding-left:14px"><span data-str="ex_f4"></span></div><div class="exp-r" style="padding-left:14px"><span data-str="ex_f5"></span></div></div><div class="ed"><div class="tabs"><span class="tab on" data-str="ex_f1"></span></div><div class="code"><div class="ln"><b data-str="ln_1"></b><span class="" data-str="code_1"></span></div><div class="ln"><b data-str="ln_2"></b></div><div class="ln"><b data-str="ln_3"></b><span class="fn" data-str="code_3"></span></div><div class="ln"><b data-str="ln_4"></b><span class="" data-str="code_4"></span></div><div class="ln"><b data-str="ln_5"></b><span class="" data-str="code_5"></span></div><div class="ln"><b data-str="ln_6"></b><span class="" data-str="code_6"></span></div><div class="ln"><b data-str="ln_7"></b></div><div class="ln"><b data-str="ln_8"></b><span class="com" data-str="code_8"></span></div><div class="ln"><b data-str="ln_9"></b></div><div class="ln"><b data-str="ln_10"></b></div><div class="ln"><b data-str="ln_11"></b></div><div class="ln"><b data-str="ln_12"></b></div><div class="ln"><b data-str="ln_13"></b></div><div class="ln"><b data-str="ln_14"></b></div></div></div><div class="pane"><div class="p-head"><div class="b" data-str="cu_chat"></div><span class="dim" data-str="cu_more"></span></div><div class="bubble" data-str="cu_user"></div><div class="dim small" data-str="cu_done"></div><div class="say" data-str="cu_say"></div><div class="icard"><div class="card-h"><span data-str="cu_card"></span><span class="chip bad-chip" data-str="cu_auto"></span></div><div class="mono agent" data-str="cu_cmd"></div><div class="card-f"><span class="dim" data-str="cu_skip"></span><span id="cu-run" class="btn" data-str="cu_run"></span></div></div><div class="p-in"><div class="dim" data-str="cu_in"></div><div class="chips"><span class="chip" data-str="cu_m1"></span><span class="chip" data-str="cu_m2"></span><span class="send" data-str="send_up"></span></div></div></div><div class="sbar" style="--acc: var(--btn-hi)"><span data-str="sb_branch"></span><span data-str="sb_err"></span></div></div></div>
+              <div id="aw-ag" class="aw-w window"><div class="titlebar"><i></i><i></i><i></i><span data-str="ag_title"></span></div><div class="agm"><div class="ag-side"><div class="b" data-str="ag_app"></div><div class="ag-new" data-str="ag_new"></div><div class="ag-r on"><span data-str="ag_inbox"></span><span class="ag-n" data-str="ag_n"></span></div><div class="ag-h" data-str="ag_wsh"></div><div class="ag-r"><i class="ag-dot"></i><span data-str="ag_w1"></span></div><div class="ag-r"><span data-str="ag_w2"></span></div><div class="ag-r" data-str="ag_play"></div></div><div class="ag-main"><div class="ag-top"><span class="b" data-str="ag_head"></span><span class="chip ag-chip" data-str="ag_run"></span><span class="ag-link" data-str="ag_open"></span></div><div class="bubble right" data-str="ag_user"></div><div class="say" data-str="ag_say"></div><div class="icard"><div class="card-h"><span data-str="ag_task"></span><span class="dim" data-str="ag_prog"></span></div><div class="dim" data-str="ag_t1"></div><div class="dim" data-str="ag_t2"></div><div class="agent" data-str="ag_t3"></div></div><div class="icard ag-br"><div class="ag-bar"><i></i><i></i><i></i><span class="ag-url" data-str="ag_url"></span></div><div class="ag-page"><div class="small" data-str="ag_up"></div><div class="ag-prog"><i></i></div></div><div class="dim small" data-str="ag_br"></div></div><div class="p-in"><div class="dim" data-str="ag_in"></div><div class="chips"><span class="chip" data-str="ag_c1"></span><span class="chip" data-str="ag_c2"></span><span class="send" data-str="send_up"></span></div></div></div></div></div>
+              <div id="aw-windsurf" class="aw-w window"><div class="titlebar"><i></i><i></i><i></i><span data-str="ws_title"></span></div><div class="ide"><div class="act"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="exp"><div class="exp-h" data-str="ex_head"></div><div class="exp-p"><span data-str="tri"></span><span data-str="ex_proj"></span></div><div class="exp-r" style="padding-left:14px"><span data-str="tri"></span><span data-str="ex_src"></span></div><div class="exp-r" style="padding-left:28px"><span data-str="ex_f1"></span></div><div class="exp-r" style="padding-left:28px"><span data-str="ex_f2"></span></div><div class="exp-r on" style="padding-left:28px"><span data-str="ex_f3"></span></div><div class="exp-r" style="padding-left:14px"><span data-str="ex_f4"></span></div><div class="exp-r" style="padding-left:14px"><span data-str="ex_f5"></span></div></div><div class="ed"><div class="tabs"><span class="tab on" data-str="ex_f3"></span></div><div class="code"><div class="ln"><b data-str="ln_1"></b><span class="" data-str="code_1"></span></div><div class="ln"><b data-str="ln_2"></b></div><div class="ln"><b data-str="ln_3"></b><span class="fn" data-str="code_3"></span></div><div class="ln"><b data-str="ln_4"></b><span class="" data-str="code_4"></span></div><div class="ln"><b data-str="ln_5"></b><span class="" data-str="code_5"></span></div><div class="ln"><b data-str="ln_6"></b><span class="" data-str="code_6"></span></div><div class="ln"><b data-str="ln_7"></b></div><div class="ln"><b data-str="ln_8"></b><span class="com" data-str="code_8"></span></div><div class="ln"><b data-str="ln_9"></b></div><div class="ln"><b data-str="ln_10"></b></div><div class="ln"><b data-str="ln_11"></b></div><div class="ln"><b data-str="ln_12"></b></div><div class="ln"><b data-str="ln_13"></b></div><div class="ln"><b data-str="ln_14"></b></div></div></div><div class="pane ws"><div class="p-head"><div class="b" data-str="ws_head"></div><span class="seg"><span class="on" data-str="ws_write"></span><span data-str="ws_chat"></span></span></div><div class="bubble" data-str="ws_user"></div><div class="say" data-str="ws_say"></div><div class="icard"><div class="card-h"><span data-str="ws_card"></span></div><div class="mono agent" data-str="ws_cmd"></div><div class="card-f"><span class="ok" data-str="ws_ok"></span><span class="chip bad-chip" data-str="ws_turbo"></span></div></div><div class="p-in"><div class="dim" data-str="ws_in"></div><div class="chips"><span class="chip" data-str="at"></span><span class="send" data-str="ws_send"></span></div></div></div><div class="sbar" style="--acc: var(--surf)"><span data-str="sb_branch"></span><span data-str="sb_err"></span></div></div></div>
+              <div id="perm-w" class="wrap">
+                <div id="perm">
+                  <div class="ico"><span id="pi-term" data-str="perm_ico"></span><span id="pi-ide" data-str="perm_ico_ide"></span></div>
+                  <div class="t"><span id="pt-term" data-str="perm_t"></span><span id="pt-cx" data-str="perm_t_cx"></span><span id="pt-cu" data-str="perm_t_cu"></span><span id="pt-ag" data-str="perm_t_ag"></span><span id="pt-ws" data-str="perm_t_ws"></span></div>
+                  <div class="b" data-str="perm_b"></div>
+                  <div class="btns"><div><span class="lbl" data-str="perm_no"></span></div><div id="allow"><i class="hl"></i><span class="lbl" data-str="perm_yes"></span></div></div>
+                </div>
+              </div>
+              <div id="rage" class="abs"></div>
+              <svg id="face" class="abs" viewBox="0 0 1140 712">
+                <g id="eye-l"><ellipse cx="380" cy="300" rx="120" ry="95" fill="var(--eye)"/><circle cx="410" cy="320" r="44" fill="var(--pupil)"/></g>
+                <g id="eye-r"><ellipse cx="760" cy="300" rx="120" ry="95" fill="var(--eye)"/><circle cx="730" cy="320" r="44" fill="var(--pupil)"/></g>
+                <path d="M230 170 L520 250 L520 205 L250 125 Z M910 170 L620 250 L620 205 L890 125 Z" fill="var(--pupil)"/>
+                <path d="M330 500 L810 500 L790 610 L350 610 Z" fill="var(--pupil)"/>
+                <path d="M350 500 L390 550 L430 500 L470 550 L510 500 L550 550 L590 500 L630 550 L670 500 L710 550 L750 500 L790 550 L810 500 Z" fill="var(--eye)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="play">
+      <div id="yard-tag" class="abs" data-str="yard"></div>
+      <div id="yard" class="abs"></div>
+      <div id="gatebar" class="abs"></div>
+      <div id="b1-w" class="bot-w"><div id="b1"><svg class="agentbot" viewBox="0 0 150 170"><line x1="75" y1="8" x2="75" y2="34" stroke="var(--bot-ink)" stroke-width="6"/><circle cx="75" cy="8" r="8" fill="var(--danger)"/><rect x="10" y="34" width="130" height="104" rx="30" fill="var(--bot-a)"/><g class="plain"><circle cx="50" cy="80" r="12" fill="var(--bot-ink)"/><circle cx="100" cy="80" r="12" fill="var(--bot-ink)"/></g><g class="happy" fill="none" stroke="var(--bot-ink)" stroke-width="7" stroke-linecap="round"><path d="M38 84 Q50 68 62 84"/><path d="M88 84 Q100 68 112 84"/></g><path d="M55 108 Q75 122 95 108" fill="none" stroke="var(--bot-ink)" stroke-width="6" stroke-linecap="round"/><rect x="40" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/><rect x="88" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/></svg></div></div>
+      <div id="b2-w" class="bot-w"><div id="b2"><svg class="agentbot" viewBox="0 0 150 170"><line x1="75" y1="8" x2="75" y2="34" stroke="var(--bot-ink)" stroke-width="6"/><circle cx="75" cy="8" r="8" fill="var(--danger)"/><rect x="10" y="34" width="130" height="104" rx="30" fill="var(--bot-b)"/><g class="plain"><circle cx="50" cy="80" r="12" fill="var(--bot-ink)"/><circle cx="100" cy="80" r="12" fill="var(--bot-ink)"/></g><g class="happy" fill="none" stroke="var(--bot-ink)" stroke-width="7" stroke-linecap="round"><path d="M38 84 Q50 68 62 84"/><path d="M88 84 Q100 68 112 84"/></g><path d="M55 108 Q75 122 95 108" fill="none" stroke="var(--bot-ink)" stroke-width="6" stroke-linecap="round"/><rect x="40" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/><rect x="88" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/></svg></div></div>
+      <div id="b3-w" class="bot-w"><div id="b3"><svg class="agentbot" viewBox="0 0 150 170"><line x1="75" y1="8" x2="75" y2="34" stroke="var(--bot-ink)" stroke-width="6"/><circle cx="75" cy="8" r="8" fill="var(--danger)"/><rect x="10" y="34" width="130" height="104" rx="30" fill="var(--bot-c)"/><g class="plain"><circle cx="50" cy="80" r="12" fill="var(--bot-ink)"/><circle cx="100" cy="80" r="12" fill="var(--bot-ink)"/></g><g class="happy" fill="none" stroke="var(--bot-ink)" stroke-width="7" stroke-linecap="round"><path d="M38 84 Q50 68 62 84"/><path d="M88 84 Q100 68 112 84"/></g><path d="M55 108 Q75 122 95 108" fill="none" stroke="var(--bot-ink)" stroke-width="6" stroke-linecap="round"/><rect x="40" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/><rect x="88" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/></svg></div></div>
+
+      <div id="kw-w" class="wrap"><img id="kw-icon-big" data-cut="icon.png" alt=""></div>
+      <div id="kw-name" class="abs" data-str="title"></div>
+      <svg id="padlock" class="abs" viewBox="0 0 96 110"><path d="M24 50 V34 a24 24 0 0 1 48 0 V50" fill="none" stroke="var(--lock)" stroke-width="12"/><rect x="6" y="48" width="84" height="60" rx="14" fill="var(--lock)"/><circle cx="48" cy="74" r="9" fill="var(--bot-ink)"/></svg>
+      <div id="fp-badge" class="abs">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 22a20 20 0 0 1 36 0M10 34a22 22 0 0 1 2-8M54 26a22 22 0 0 1 1 14M20 50c4-6 4-12 4-18a8 8 0 0 1 16 0c0 4 0 8-1 12M28 56c3-5 4-14 4-24M36 56c2-3 3-6 4-10M46 50c2-4 3-10 3-18a17 17 0 0 0-34-2c0 6 0 10-2 14"/></svg>
+        <div id="fp-ok" class="abs" data-str="check"></div>
+      </div>
+      <div id="beam" class="abs"></div>
+
+      <div id="mini" class="wrap">
+        <div id="mini-mac"><div id="mini-screen">
+          <div id="mapp" class="window abs">
+            <div class="titlebar"><i></i><i></i><i></i></div>
+            <div id="ma-form">
+              <div class="ma-h" data-str="ma_title"></div>
+              <div class="ma-l" data-str="ma_email"></div>
+              <div id="ma-f1" class="ma-f"><span id="ma-typed" data-str="ma_typed"></span><i id="ma-caret"></i></div>
+              <div id="ma-btn" class="ma-btn" data-str="ma_signup"></div>
+            </div>
+            <div id="ma-done" class="abs"><div class="ma-ok" data-str="check"></div><div data-str="ma_welcome"></div></div>
+          </div>
+          <div id="mview" class="abs"><i></i><i></i><i></i><i></i></div>
+          <div id="msweep" class="abs"></div>
+          <svg id="mcursor" class="abs" viewBox="0 0 34 40"><path d="M3 2 L3 32 L11 25 L17 38 L23 35 L17 23 L29 23 Z" fill="var(--pupil)" stroke="var(--eye)" stroke-width="3" stroke-linejoin="round"/></svg>
+        </div></div>
+        <div id="mini-neck"></div><div id="mini-foot"></div>
+      </div>
+
+      <div id="note" class="card" data-str="note"></div>
+      <div id="note-b" class="card" data-str="note_b"></div>
+      <div id="result" class="card" data-str="result"></div>
+      <div id="result-b" class="card" data-str="result_b"></div>
+      <div id="note2" class="card bad-note"><span data-str="note2"></span><div id="nx2" class="abs nx" data-str="nope"></div></div>
+      <div id="note3" class="card bad-note"><span data-str="note3"></span><div id="nx3" class="abs nx" data-str="nope"></div></div>
+      <div id="note4" class="card bad-note"><span data-str="note4"></span><div id="nx4" class="abs nx" data-str="nope"></div></div>
+
+      <div id="pmenubar" class="abs"><img id="mb-kw" data-cut="icon.png" alt=""><span data-str="mb_clock"></span></div>
+      <div id="kwmenu" class="abs">
+        <div class="mh"><span id="kh-on" data-str="km_head"></span><span id="kh-off" data-str="km_head_off"></span></div>
+        <div id="mi-lock" class="mi"><i class="hl"></i><span class="stk"><span id="kl-on" data-str="km_lock"></span><span id="kl-off" data-str="km_unlock"></span></span></div>
+        <div id="mi-auto" class="mi"><i class="hl"></i><span data-str="km_auto"></span></div>
+      </div>
+      <svg id="pcursor" class="abs" viewBox="0 0 34 40"><path d="M3 2 L3 32 L11 25 L17 38 L23 35 L17 23 L29 23 Z" fill="var(--pupil)" stroke="var(--eye)" stroke-width="3" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div id="overlay">
+    <div id="hookcard"><div id="hook-text" data-str="hook_title"></div><div id="hook-tools" data-str="hook_tools"></div></div>
+    <div id="endcard">
+      <img id="end-icon" data-cut="icon.png" alt="">
+      <div id="title-end" class="title" data-str="title"></div>
+      <div id="tagline" class="tagline" data-str="tagline"></div>
+      <div id="url" class="url" data-str="url"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/runtime/boot.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "n": 10,
+  "summary": "Done: while Codex is in the slot (from its slide-in at about 5.95 s until Cursor at 7.95 s) the prompt reads “Codex” wants access to control “System Events”., with the >_ terminal icon. Claude Code keeps “Terminal”.",
+  "createdAt": "2026-11-09T11:35:22.039Z",
+  "files": [
+    "scene.html",
+    "scene.js",
+    "strings/en.json",
+    "timeline.json"
+  ],
+  "conversation": "c2",
+  "span": {
+    "start": 5.7,
+    "end": 6.966666666666667
+  },
+  "flags": [
+    {
+      "kind": "outside-span",
+      "path": "tracks.pt-term",
+      "message": "a keyframe at 7.80 s changed, outside 5.20 s–7.47 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.pt-cx",
+      "message": "a keyframe at 0.00 s changed, outside 5.20 s–7.47 s"
+    }
+  ],
+  "base": 9,
+  "message": "m18"
+}

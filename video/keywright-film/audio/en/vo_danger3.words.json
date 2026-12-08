@@ -1,0 +1,27 @@
+[
+  {
+    "word": "and",
+    "start": 0,
+    "end": 0.56
+  },
+  {
+    "word": "click",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "word": "Allow",
+    "start": 0.8,
+    "end": 1.1
+  },
+  {
+    "word": "for",
+    "start": 1.1,
+    "end": 1.3
+  },
+  {
+    "word": "itself",
+    "start": 1.3,
+    "end": 1.94
+  }
+]

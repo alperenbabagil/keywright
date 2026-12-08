@@ -1,0 +1,11 @@
+{
+  "n": 1,
+  "summary": "initial",
+  "createdAt": "2026-11-08T22:46:49.571Z",
+  "files": [
+    "scene.html",
+    "scene.js",
+    "strings/en.json",
+    "timeline.json"
+  ]
+}

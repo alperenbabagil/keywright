@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>productvid scene</title>
+<style>
+  /* tokens: every colour of the film, named by role. Light is the default; dark switches with data-theme. */
+  :root {
+    --page: #111;
+    --paper: #f5f1ea;
+    --ink: #222;
+    --muted: #6c655d;
+    --accent: #e0604f;
+    --phone-body: #1b1b1f;
+    --phone-edge: #3a3a40;
+    --phone-shadow: rgba(40, 30, 20, .35);
+  }
+  :root[data-theme="dark"] {
+    --page: #000;
+    --paper: #16161a;
+    --ink: #eee;
+    --muted: #a39d94;
+    --accent: #ef7867;
+    --phone-body: #0b0b0d;
+    --phone-edge: #4a4a52;
+    --phone-shadow: rgba(0, 0, 0, .6);
+  }
+  html, body { margin: 0; background: var(--page); }
+  /* #stage is a size container, so everything below is relative to the film's own width and height (cqw / cqh):
+     the same scene works at 1920x1080, 1080x1920 or any other size. */
+  /* #stage stays transparent: the runtime's drifting backdrop paints behind the scene (base: --paper, blobs from --accent). */
+  #stage { container-type: size; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  .accent { font-style: normal; color: var(--accent); }
+
+  /* ---- the phone: a frame around the screenshots (assets/shots/01-home.png and 02-detail.png, 1080 x 2340).
+     The shots are stacked; the one the tap opens comes later in the HTML, so the crossfade "over" lays it on top. ---- */
+  #main { position: absolute; inset: 0; }
+  #phone { position: absolute; left: 28cqw; top: 0; bottom: 0; margin: auto 0; height: max-content; padding: 1.1cqh;
+    border-radius: 5.6cqh; background: var(--phone-body);
+    box-shadow: 0 0 0 .25cqh var(--phone-edge) inset, 0 4cqh 8cqh -2cqh var(--phone-shadow); }
+  /* the capture size in pixels: change these two numbers for another capture size. --px is one capture pixel on screen;
+     --screen-x/--screen-y are the screen's top-left in the world (#phone's left + its padding; the phone is centred).
+     They live on #main so a cut-out outside #screen can use them too. */
+  #main { --cap-w: 1080; --cap-h: 2340; --screen-h: 75.8cqh; --px: calc(var(--screen-h) / var(--cap-h));
+    --screen-x: calc(28cqw + 1.1cqh); --screen-y: calc((100cqh - var(--screen-h)) / 2); }
+  #screen { position: relative; height: var(--screen-h); aspect-ratio: var(--cap-w) / var(--cap-h); border-radius: 4.5cqh; overflow: hidden; }
+  #screen img.shot { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  /* .at places a box by its native capture pixels: --x --y --w --h, straight from an image viewer */
+  .at { position: absolute; left: calc(var(--x) * 100% / var(--cap-w)); top: calc(var(--y) * 100% / var(--cap-h));
+    width: calc(var(--w) * 100% / var(--cap-w)); height: calc(var(--h) * 100% / var(--cap-h)); }
+
+  /* ---- captions (one column beside the phone) ---- */
+  /* a frame in the backdrop's colour behind the text, so it reads over the product too */
+  .pv-caption { font-size: min(5.6cqh, 6cqw); font-weight: 750; line-height: 1.12; letter-spacing: -.02em;
+    max-width: 34cqw; box-sizing: border-box; padding: .25em .45em; border-radius: .3em;
+    background: var(--pv-backdrop-base, var(--paper)); color: var(--ink); }
+
+  /* ---- end card (in the overlay, so the camera push does not touch it) ---- */
+  #endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4cqh; text-align: center; padding: 0 6cqw; }
+  .title { font-size: min(9cqh, 9cqw); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .tagline { font-size: min(3.8cqh, 7.5cqw); color: var(--muted); font-weight: 500; }
+
+  /* portrait and square: the phone steps left and gets shorter so the caption fits beside it, and the caption is
+     phone-sized (a cap height of at least 56 px per 1080 px of width). Phone + gap + caption stay inside the safe area
+     at the push-in's zoom (1.08), so neither leaves the frame while the camera leans in. */
+  @container (max-aspect-ratio: 1/1) {
+    #phone { left: 5cqw; }
+    #main { --screen-h: 50cqh; --screen-x: calc(5cqw + 1.1cqh); }
+    .pv-caption { font-size: 7.8cqw; max-width: 40cqw; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="main">
+      <div id="phone">
+        <div id="screen">
+          <img id="shot-home" class="shot" data-shot="01-home.png" alt="">
+          <img id="shot-detail" class="shot" data-shot="02-detail.png" alt="">
+          <!-- invisible: sits over the button in the screenshot so the tap lands on it -->
+          <div id="tap-target" class="at" style="--x: 120; --y: 1840; --w: 840; --h: 168"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="overlay">
+    <div id="endcard">
+      <div id="title" class="title" data-str="title"></div>
+      <div id="tagline" class="tagline" data-str="tagline"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/runtime/boot.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

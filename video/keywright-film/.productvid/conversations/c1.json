@@ -1,0 +1,441 @@
+{
+  "id": "c1",
+  "n": 1,
+  "title": "I want better legs animation",
+  "titleByUser": false,
+  "createdAt": "2026-11-09T09:10:09.131Z",
+  "updatedAt": "2026-11-09T11:15:01.395Z",
+  "seq": 18,
+  "messages": [
+    {
+      "id": "m1",
+      "from": "user",
+      "at": "2026-11-09T09:10:09.131Z",
+      "text": "",
+      "instructions": [
+        {
+          "n": 1,
+          "text": "I want better legs animation",
+          "elements": [],
+          "span": {
+            "start": 11.7,
+            "end": 14.933333333333334
+          }
+        },
+        {
+          "n": 2,
+          "text": "first authenticate keywright, then requests are fulfilled. Not each request require fingerprint approval",
+          "elements": [],
+          "span": {
+            "start": 20.3,
+            "end": 26.4
+          }
+        },
+        {
+          "n": 3,
+          "text": "put multiple requests more here like delete file, click to delete database etc",
+          "elements": []
+        },
+        {
+          "n": 4,
+          "text": "A little space after saying keywright",
+          "elements": [],
+          "span": {
+            "start": 34.6,
+            "end": 37.800000000000004
+          }
+        }
+      ],
+      "seen": {
+        "version": 1,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T09:11:15.197Z",
+      "startRevision": 1
+    },
+    {
+      "id": "m2",
+      "at": "2026-11-09T09:17:28.324Z",
+      "from": "agent",
+      "text": "1: legs rebuilt with knees: crouch, push-off, tuck in the air, landing squash, a planted-foot run stride and a hurdle split through the window; bigger and darker, and the camera follows the run. 2: Keywright starts locked; one fingerprint unlocks it, then requests go through with no prompt (new line: \"Unlock Keywright once, with your fingerprint.\"). 3: after Lock, three dangerous requests bounce off: drag files to the Trash, click \"Delete database\", type my password; while unlocked two requests (Calculator, screenshot) go through. 4: \"Keywright.\" and \"Agents drive. You hold the key.\" are now two lines with a 1 s pause. The film is 43 s; act 2 got longer, so the end card starts later.",
+      "answers": "m1",
+      "flags": [
+        {
+          "kind": "file",
+          "path": "meta",
+          "message": "meta changed (size, frame rate, duration or variants)"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:hook",
+          "message": "string \"hook\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:cap_one",
+          "message": "string \"cap_one\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:share",
+          "message": "string \"share\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_hook",
+          "message": "string \"vo_hook\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_danger",
+          "message": "string \"vo_danger\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_gone",
+          "message": "string \"vo_gone\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_play",
+          "message": "string \"vo_play\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_hand",
+          "message": "string \"vo_hand\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_work",
+          "message": "string \"vo_work\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_lock",
+          "message": "string \"vo_lock\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_unlock",
+          "message": "string \"vo_unlock\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_end1",
+          "message": "string \"vo_end1\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_end2",
+          "message": "string \"vo_end2\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "file",
+          "path": "scene.html <style>",
+          "message": "styles changed; they may affect elements outside the selection"
+        },
+        {
+          "kind": "file",
+          "path": "scene.js",
+          "message": "scene.js changed; custom functions may affect other beats"
+        }
+      ],
+      "version": 2
+    },
+    {
+      "id": "m3",
+      "at": "2026-11-09T10:47:50.142Z",
+      "from": "user",
+      "text": "",
+      "instructions": [
+        {
+          "n": 1,
+          "text": "add here some other popular ai ides like cursor etc.",
+          "elements": []
+        },
+        {
+          "n": 2,
+          "text": "mac is gone crazy",
+          "elements": [],
+          "frame": 12.833333333333334
+        },
+        {
+          "n": 3,
+          "text": "lock it or it lock itself automatically",
+          "elements": [],
+          "frame": 32.86666666666667
+        },
+        {
+          "n": 4,
+          "text": "add Easily accesable from menu bar",
+          "elements": []
+        }
+      ],
+      "seen": {
+        "version": 2,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T10:47:50.145Z",
+      "startRevision": 2
+    },
+    {
+      "id": "m4",
+      "at": "2026-11-09T10:51:36.997Z",
+      "from": "agent",
+      "text": "1: the opening card now lists Claude Code · Cursor · Codex · Windsurf · Gemini CLI under the hook line. 2: the line is now \"One bad prompt, and your Mac goes crazy.\" 3+4: the lock scene shows a menu bar: a cursor opens Keywright's menu-bar menu and clicks Lock (it changes to Locked / Unlock…), then \"Auto-lock after 15 min idle\" lights up on \"lock itself\". New line: \"Lock it from the menu bar, or let it lock itself, and nothing gets through.\" The dangerous requests bounce off after that. The film is now 44.5 s.",
+      "answers": "m3",
+      "flags": [
+        {
+          "kind": "file",
+          "path": "meta",
+          "message": "meta changed (size, frame rate, duration or variants)"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_gone",
+          "message": "string \"vo_gone\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:vo_lock",
+          "message": "string \"vo_lock\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "file",
+          "path": "scene.html <style>",
+          "message": "styles changed; they may affect elements outside the selection"
+        }
+      ],
+      "version": 3
+    },
+    {
+      "id": "m5",
+      "at": "2026-11-09T11:03:41.828Z",
+      "from": "user",
+      "text": "",
+      "instructions": [
+        {
+          "n": 1,
+          "text": "I want them illusturated as well as the terminal",
+          "elements": []
+        }
+      ],
+      "seen": {
+        "version": 3,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T11:03:41.831Z",
+      "startRevision": 3
+    },
+    {
+      "id": "m6",
+      "at": "2026-11-09T11:04:25.954Z",
+      "from": "agent",
+      "text": "The five tools on the opening card are now drawn windows, like the terminal: Claude Code, Codex and Gemini CLI as terminals (prompt, output lines, cursor), Cursor and Windsurf as editors (file sidebar, coloured code lines), each with its name below. They pop in one after another at 0.95–1.5 s. No logos, only drawings.",
+      "answers": "m5",
+      "flags": [
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:hook_tools",
+          "message": "string \"hook_tools\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "file",
+          "path": "scene.html <style>",
+          "message": "styles changed; they may affect elements outside the selection"
+        }
+      ],
+      "version": 4
+    },
+    {
+      "id": "m7",
+      "at": "2026-11-09T11:05:21.253Z",
+      "from": "user",
+      "text": "",
+      "instructions": [
+        {
+          "n": 1,
+          "text": "dude I want their windows illusturated here",
+          "elements": [],
+          "frame": 7.2
+        }
+      ],
+      "seen": {
+        "version": 4,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T11:05:21.257Z",
+      "startRevision": 4
+    },
+    {
+      "id": "m8",
+      "at": "2026-11-09T11:06:56.356Z",
+      "from": "agent",
+      "text": "Got it: the windows now live on the Mac screen in the danger scene. Next to the claude terminal (now a bit narrower), four drawn windows pop in at 3.55–4.0 s in a 2×2 grid: Cursor and Windsurf as editors (file sidebar, code lines, an agent panel with orange/red lines), codex and gemini as terminals (prompt, orange agent lines, red bad lines, cursor). The Allow prompt moved to the middle so it sits over everything, like a real system prompt. The opening card is back to the plain name list (Claude Code · Cursor · Codex · Windsurf · Gemini CLI); tell me if you want it removed.",
+      "answers": "m7",
+      "flags": [
+        {
+          "kind": "outside-span",
+          "path": "moves",
+          "message": "moves \"reveal\" at 0.95 s changed, outside 6.70 s–7.70 s"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:tool_1",
+          "message": "string \"tool_1\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:tool_2",
+          "message": "string \"tool_2\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:tool_3",
+          "message": "string \"tool_3\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:tool_4",
+          "message": "string \"tool_4\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:tool_5",
+          "message": "string \"tool_5\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:tool_prompt",
+          "message": "string \"tool_prompt\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "file",
+          "path": "scene.html <style>",
+          "message": "styles changed; they may affect elements outside the selection"
+        }
+      ],
+      "version": 5
+    },
+    {
+      "id": "m9",
+      "at": "2026-11-09T11:08:03.627Z",
+      "from": "user",
+      "text": "search for images on web. System permission prompt stays and guis are changed consequently",
+      "instructions": [],
+      "seen": {
+        "version": 5,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T11:08:03.627Z",
+      "startRevision": 5
+    },
+    {
+      "id": "m10",
+      "at": "2026-11-09T11:09:53.328Z",
+      "from": "agent",
+      "text": "Redrawn after the real apps (web pages used only as reference; nothing copied in, no logos). Cursor: an agent chat with a 'Run command' block (osascript, Auto-run: on, Run button) and the 'Plan, search, build anything' input with the Agent chip. Windsurf: the Cascade panel with a Write chip, a user message, step lines and 'Ask anything (⌘L)'. Codex: the boxed '>_ OpenAI Codex' header (directory, approval: never), a '• Ran osascript … click' step, and the › prompt. Gemini: the gradient GEMINI banner, tips, a ✓ Shell step, the input box and a 'no sandbox' footer. The system permission prompt stays as it was. If by 'stays' you meant the prompt should stay on screen longer while the windows change one by one, say so and I'll do that.",
+      "answers": "m9",
+      "flags": [
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:prompt_gt",
+          "message": "string \"prompt_gt\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "file",
+          "path": "scene.html <style>",
+          "message": "styles changed; they may affect elements outside the selection"
+        }
+      ],
+      "version": 6
+    },
+    {
+      "id": "m11",
+      "at": "2026-11-09T11:13:20.010Z",
+      "from": "user",
+      "text": "I want them all big. Show terminal first, then codex then cursor then antigravity etc",
+      "instructions": [],
+      "seen": {
+        "version": 6,
+        "lang": "en",
+        "theme": "light",
+        "format": "web"
+      },
+      "status": "answered",
+      "startedAt": "2026-11-09T11:13:20.015Z",
+      "startRevision": 6
+    },
+    {
+      "id": "m12",
+      "at": "2026-11-09T11:15:01.395Z",
+      "from": "agent",
+      "text": "All big now, one after another, each on its own word: the claude terminal first (screencapture on 'watch'), then Codex on 'type' (keystroke into Passwords), then Cursor on 'and click' (its 'click Allow' command; the System Events prompt comes up over it and Allow lights on 'Allow'), then Antigravity's Agent Manager on 'itself' (task: uploading s.png to paste.sh), then Windsurf's Cascade (sending s.png by Mail). Each window is the terminal's size and they cascade, so the earlier ones stay visible behind. Gemini is replaced by Antigravity, also in the opening name list.",
+      "answers": "m11",
+      "flags": [
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:win_gemini",
+          "message": "string \"win_gemini\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:gm_logo",
+          "message": "string \"gm_logo\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:gm_tips",
+          "message": "string \"gm_tips\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:gm_user",
+          "message": "string \"gm_user\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:gm_tool",
+          "message": "string \"gm_tool\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:gm_input",
+          "message": "string \"gm_input\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:gm_foot1",
+          "message": "string \"gm_foot1\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "other-element",
+          "path": "strings/en.json:gm_foot2",
+          "message": "string \"gm_foot2\" changed but is not shown by the selection or a caption in the window"
+        },
+        {
+          "kind": "file",
+          "path": "scene.html <style>",
+          "message": "styles changed; they may affect elements outside the selection"
+        }
+      ],
+      "version": 7
+    }
+  ]
+}

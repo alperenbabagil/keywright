@@ -1,0 +1,32 @@
+[
+  {
+    "word": "Agents",
+    "start": 0.12,
+    "end": 0.74
+  },
+  {
+    "word": "drive",
+    "start": 0.74,
+    "end": 1.24
+  },
+  {
+    "word": "You",
+    "start": 1.5,
+    "end": 1.64
+  },
+  {
+    "word": "hold",
+    "start": 1.64,
+    "end": 1.78
+  },
+  {
+    "word": "the",
+    "start": 1.78,
+    "end": 1.96
+  },
+  {
+    "word": "key",
+    "start": 1.96,
+    "end": 2.625
+  }
+]

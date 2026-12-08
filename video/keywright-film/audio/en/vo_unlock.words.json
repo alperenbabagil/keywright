@@ -1,0 +1,32 @@
+[
+  {
+    "word": "Unlock",
+    "start": 0.14,
+    "end": 0.82
+  },
+  {
+    "word": "Keywright",
+    "start": 0.82,
+    "end": 1.28
+  },
+  {
+    "word": "once",
+    "start": 1.28,
+    "end": 1.7
+  },
+  {
+    "word": "with",
+    "start": 1.7,
+    "end": 1.96
+  },
+  {
+    "word": "your",
+    "start": 1.96,
+    "end": 2.34
+  },
+  {
+    "word": "fingerprint",
+    "start": 2.34,
+    "end": 2.64
+  }
+]

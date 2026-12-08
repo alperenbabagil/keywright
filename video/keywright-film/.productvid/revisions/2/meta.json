@@ -1,0 +1,100 @@
+{
+  "n": 2,
+  "summary": "1: legs rebuilt with knees: crouch, push-off, tuck in the air, landing squash, a planted-foot run stride and a hurdle split through the window; bigger and darker, and the camera follows the run. 2: Keywright starts locked; one fingerprint unlocks it, then requests go through with no prompt (new line: \"Unlock Keywright once, with your fingerprint.\"). 3: after Lock, three dangerous requests bounce off: drag files to the Trash, click \"Delete database\", type my password; while unlocked two requests (Calculator, screenshot) go through. 4: \"Keywright.\" and \"Agents drive. You hold the key.\" are now two lines with a 1 s pause. The film is 43 s; act 2 got longer, so the end card starts later.",
+  "createdAt": "2026-11-09T09:17:28.323Z",
+  "files": [
+    "scene.html",
+    "scene.js",
+    "strings/en.json",
+    "timeline.json"
+  ],
+  "conversation": "c1",
+  "span": {
+    "start": 0,
+    "end": 43
+  },
+  "flags": [
+    {
+      "kind": "file",
+      "path": "meta",
+      "message": "meta changed (size, frame rate, duration or variants)"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:hook",
+      "message": "string \"hook\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cap_one",
+      "message": "string \"cap_one\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:share",
+      "message": "string \"share\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_hook",
+      "message": "string \"vo_hook\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_danger",
+      "message": "string \"vo_danger\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_gone",
+      "message": "string \"vo_gone\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_play",
+      "message": "string \"vo_play\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_hand",
+      "message": "string \"vo_hand\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_work",
+      "message": "string \"vo_work\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_lock",
+      "message": "string \"vo_lock\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_unlock",
+      "message": "string \"vo_unlock\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_end1",
+      "message": "string \"vo_end1\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_end2",
+      "message": "string \"vo_end2\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "file",
+      "path": "scene.html <style>",
+      "message": "styles changed; they may affect elements outside the selection"
+    },
+    {
+      "kind": "file",
+      "path": "scene.js",
+      "message": "scene.js changed; custom functions may affect other beats"
+    }
+  ],
+  "base": 1,
+  "message": "m2"
+}

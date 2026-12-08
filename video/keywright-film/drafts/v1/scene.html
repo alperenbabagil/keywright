@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keywright film</title>
+<style>
+  /* tokens: every colour of the film, light first, dark under data-theme */
+  :root {
+    --page: #0e1018;
+    --paper: #eef0f6;
+    --ink: #161a24;
+    --muted: #5d6475;
+    --accent: #3b5bdb;
+    --danger: #d9480f;
+    --mac-body: #1d1f26;
+    --mac-edge: #3a3d48;
+    --mac-shadow: rgba(20, 24, 40, .38);
+    --wall-a: #4c6ef5;
+    --wall-b: #15aabf;
+    --bar: rgba(246, 247, 250, .80);
+    --bar-ink: #1b1d22;
+    --win-edge: rgba(0, 0, 0, .14);
+    --win-shadow: rgba(10, 14, 30, .35);
+    --title: #e9eaee;
+    --title-ink: #6a707c;
+    --dot-r: #ff5f57;
+    --dot-y: #febc2e;
+    --dot-g: #28c840;
+    --term: #1c1e24;
+    --term-ink: #e6e8ee;
+    --term-dim: #8a90a0;
+    --term-ok: #69db7c;
+    --term-bad: #ff8787;
+    --term-agent: #ffa94d;
+    --calc: #2a2b30;
+    --calc-key: #4a4b52;
+    --calc-op: #ff9f0a;
+    --calc-ink: #ffffff;
+    --menu: rgba(244, 245, 248, .98);
+    --menu-ink: #16181d;
+    --menu-dim: #7a808c;
+    --menu-sep: rgba(0, 0, 0, .12);
+    --menu-hi: #2f6fed;
+    --menu-hi-ink: #ffffff;
+    --sheet: rgba(246, 246, 248, .99);
+    --btn: #ffffff;
+    --btn-edge: rgba(0, 0, 0, .16);
+    --print: #ff3b5c;
+    --chip: #fff5f5;
+    --chip-edge: #ffa8a8;
+  }
+  :root[data-theme="dark"] {
+    --page: #000;
+    --paper: #12141c;
+    --ink: #eef0f6;
+    --muted: #a2a8b8;
+    --accent: #7c95ff;
+    --danger: #ff8a50;
+    --mac-body: #0b0c10;
+    --mac-edge: #4a4d58;
+    --mac-shadow: rgba(0, 0, 0, .65);
+    --wall-a: #364fc7;
+    --wall-b: #0b7285;
+    --bar: rgba(30, 32, 40, .80);
+    --bar-ink: #f1f2f5;
+    --win-edge: rgba(255, 255, 255, .14);
+    --win-shadow: rgba(0, 0, 0, .6);
+    --title: #33353d;
+    --title-ink: #a0a6b2;
+    --dot-r: #ff5f57;
+    --dot-y: #febc2e;
+    --dot-g: #28c840;
+    --term: #15161a;
+    --term-ink: #e6e8ee;
+    --term-dim: #8a90a0;
+    --term-ok: #69db7c;
+    --term-bad: #ff8787;
+    --term-agent: #ffa94d;
+    --calc: #1f2024;
+    --calc-key: #3d3e45;
+    --calc-op: #ff9f0a;
+    --calc-ink: #ffffff;
+    --menu: rgba(40, 42, 50, .98);
+    --menu-ink: #f1f2f5;
+    --menu-dim: #9aa0ac;
+    --menu-sep: rgba(255, 255, 255, .14);
+    --menu-hi: #2f6fed;
+    --menu-hi-ink: #ffffff;
+    --sheet: rgba(44, 46, 54, .99);
+    --btn: #4a4d58;
+    --btn-edge: rgba(255, 255, 255, .14);
+    --print: #ff5c7a;
+    --chip: #2a1c20;
+    --chip-edge: #a33a4a;
+  }
+  html, body { margin: 0; background: var(--page); }
+  #stage { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  .accent { font-style: normal; color: var(--accent); }
+
+  /* ---- the Mac: a display frame; screen 1140 x 712 at world (390, 78) ---- */
+  #main { position: absolute; inset: 0; }
+  #mac { position: absolute; left: 372px; top: 60px; padding: 18px; border-radius: 26px; background: var(--mac-body);
+    box-shadow: 0 0 0 2px var(--mac-edge) inset, 0 40px 90px -30px var(--mac-shadow); }
+  #screen { position: relative; width: 1140px; height: 712px; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(135deg, var(--wall-a), var(--wall-b)); }
+  .abs { position: absolute; }
+  .wrap { position: absolute; }
+
+  /* menu bar */
+  #menubar { left: 0; right: 0; top: 0; height: 30px; background: var(--bar); color: var(--bar-ink);
+    display: flex; align-items: center; gap: 22px; padding: 0 16px; font-size: 15px; box-sizing: border-box; }
+  #menubar b { font-weight: 700; }
+  #menubar .right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+  #kw-icon { width: 24px; height: 20px; display: block; color: var(--bar-ink); }
+  #clock { width: 74px; text-align: right; }
+
+  /* windows */
+  .window { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--win-edge), 0 24px 50px -16px var(--win-shadow); }
+  .titlebar { height: 34px; background: var(--title); display: flex; align-items: center; padding: 0 14px; gap: 8px;
+    font-size: 14px; color: var(--title-ink); position: relative; }
+  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .titlebar i:nth-child(1) { background: var(--dot-r); }
+  .titlebar i:nth-child(2) { background: var(--dot-y); }
+  .titlebar i:nth-child(3) { background: var(--dot-g); }
+  .titlebar span { position: absolute; left: 0; right: 0; text-align: center; }
+
+  /* terminal: stacked pages, each opaque, crossfaded */
+  #terminal { left: 34px; top: 58px; width: 660px; height: 560px; }
+  #term-body { position: relative; height: 526px; background: var(--term); }
+  .page { position: absolute; inset: 0; background: var(--term); padding: 18px 20px; box-sizing: border-box;
+    font: 500 21px/1.55 "SF Mono", Menlo, ui-monospace, monospace; color: var(--term-ink); white-space: pre; }
+  .page div { min-height: 1.55em; }
+  .dim { color: var(--term-dim); }
+  .ok { color: var(--term-ok); }
+  .bad { color: var(--term-bad); }
+  .agent { color: var(--term-agent); }
+
+  /* calculator */
+  #calc { left: 740px; top: 92px; width: 290px; height: 420px; background: var(--calc); }
+  #calc .titlebar { background: var(--calc); }
+  #calc-display { position: relative; height: 110px; }
+  .calc-val { position: absolute; left: 0; right: 0; text-align: right; padding-right: 22px; bottom: 6px; font-size: 64px; font-weight: 300; color: var(--calc-ink);
+    background: var(--calc); }
+  #calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 8px 16px; }
+  #calc-keys i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--calc-key); }
+  #calc-keys i.op { background: var(--calc-op); }
+
+  /* the permissions the terminal holds, as chips on its title bar */
+  #badges { left: 250px; top: 62px; display: flex; gap: 10px; transform-origin: 50% 50%; }
+  .chip { font-size: 18px; font-weight: 650; padding: 5px 12px; border-radius: 999px; background: var(--chip);
+    color: var(--danger); box-shadow: 0 0 0 2px var(--chip-edge); white-space: nowrap; }
+
+  /* Keywright's menu, under its icon (rows are 30 px from y = 38) */
+  .menu { width: 430px; background: var(--menu); color: var(--menu-ink); border-radius: 10px;
+    padding: 6px; box-sizing: border-box; font-size: 17px; line-height: 20px;
+    box-shadow: 0 0 0 1px var(--win-edge), 0 22px 44px -14px var(--win-shadow); }
+  .menu > div { padding: 5px 12px; border-radius: 6px; white-space: nowrap; position: relative; }
+  .menu .h { color: var(--menu-dim); font-size: 14px; font-weight: 600; }
+  .menu hr { border: 0; height: 1px; background: var(--menu-sep); margin: 5px 10px; }
+  .menu .sub::after { content: "›"; position: absolute; right: 12px; color: var(--menu-dim); }
+  .menu .hl { position: absolute; inset: 0; border-radius: 6px; background: var(--menu-hi); opacity: var(--lit, 0); }
+  .menu .lbl { position: relative; color: color-mix(in oklab, var(--menu-ink), var(--menu-hi-ink) calc(var(--lit, 0) * 100%)); }
+  #menu-locked-w, #menu-ready-w { left: 690px; top: 32px; transform-origin: 90% 0; }
+
+  /* Touch ID sheets */
+  #sheet-unlock-w, #sheet-approve-w { left: 330px; top: 120px; }
+  .sheet { width: 480px; background: var(--sheet); border-radius: 16px; padding: 26px 28px 22px;
+    box-sizing: border-box; box-shadow: 0 0 0 1px var(--win-edge), 0 30px 70px -20px var(--win-shadow); color: var(--menu-ink); }
+  .fp { position: relative; width: 74px; height: 74px; margin-bottom: 12px; color: var(--print); }
+  .fp svg { width: 74px; height: 74px; display: block; transform: scale(calc(1 + var(--pulse, 0) * .12)); }
+  .fp img { position: absolute; right: -12px; bottom: -8px; width: 36px; height: 36px; }
+  .sheet .t { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .sheet .b { font-size: 16.5px; line-height: 1.42; margin-bottom: 10px; }
+  .sheet .b .accent { font-weight: 700; }
+  .sheet .s { font-size: 15px; color: var(--menu-dim); margin-bottom: 18px; }
+  .btns { display: flex; justify-content: flex-end; gap: 10px; }
+  .btns div { font-size: 15px; padding: 6px 16px; border-radius: 7px; background: var(--btn); box-shadow: 0 0 0 1px var(--btn-edge); }
+  .path { font-family: "SF Mono", Menlo, ui-monospace, monospace; font-size: 14px !important; color: var(--menu-dim); word-break: break-all; }
+
+  /* tap indicator in the film's colours */
+  .pv-tap { background: color-mix(in oklab, var(--accent) 40%, transparent); box-shadow: 0 0 0 3px var(--accent); }
+
+  /* captions, under the Mac */
+  .pv-caption { font-size: 54px; font-weight: 750; line-height: 1.12; letter-spacing: -.02em; max-width: 1500px;
+    box-sizing: border-box; padding: .2em .5em; border-radius: .3em; background: var(--pv-backdrop-base, var(--paper)); color: var(--ink); }
+
+  /* end card */
+  #endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
+  #end-icon { width: 170px; height: 170px; }
+  .title { font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .tagline { font-size: 54px; color: var(--muted); font-weight: 650; }
+  .url { font-size: 36px; color: var(--muted); font-family: "SF Mono", Menlo, ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="main">
+      <div id="mac">
+        <div id="screen" data-pv-checks="off">
+          <div id="menubar" class="abs">
+            <b data-str="mb_app"></b><span data-str="mb_1"></span><span data-str="mb_2"></span><span data-str="mb_3"></span><span data-str="mb_4"></span>
+            <div class="right">
+              <svg id="kw-icon" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M10 2 L10 16 L13.2 12.8 L15.6 18 L17.8 17 L15.4 11.9 L19.8 11.9 Z" fill="currentColor"/>
+                <path d="M2 6 h5 M3 10 h4 M2 14 h5"/>
+              </svg>
+              <span id="clock" data-str="mb_clock"></span>
+            </div>
+          </div>
+
+          <div id="calc" class="window abs">
+            <div class="titlebar"><i></i><i></i><i></i></div>
+            <div id="calc-display">
+              <div id="calc-a" class="calc-val" data-str="calc_a"></div>
+              <div id="calc-b" class="calc-val" data-str="calc_b"></div>
+            </div>
+            <div id="calc-keys">
+              <i></i><i></i><i></i><i class="op"></i><i></i><i></i><i></i><i class="op"></i>
+              <i></i><i></i><i></i><i class="op"></i><i></i><i></i><i></i><i class="op"></i>
+            </div>
+          </div>
+
+          <div id="terminal" class="window abs">
+            <div class="titlebar"><i></i><i></i><i></i><span data-str="term_title"></span></div>
+            <div id="term-body">
+              <div id="term-hook" class="page"><div data-str="h1"></div><div></div><div class="agent" data-str="h2"></div><div class="dim" data-str="h3"></div><div class="agent" data-str="h4"></div><div class="dim" data-str="h5"></div><div class="agent" data-str="h6"></div><div class="dim" data-str="h7"></div><div></div><div data-str="h8"></div></div>
+              <div id="term-problem" class="page"><div data-str="p1"></div><div class="dim" data-str="p2"></div><div class="bad" data-str="p3"></div><div></div><div data-str="p4"></div><div class="dim" data-str="p5"></div><div class="bad" data-str="p6"></div><div></div><div data-str="p7"></div><div class="dim" data-str="p8"></div><div class="bad" data-str="p9"></div></div>
+              <div id="term-wait" class="page"><div data-str="w1"></div><div class="dim" data-str="w2"></div><div></div><div data-str="w3"></div><div></div><div class="agent" data-str="w4"></div><div class="dim" data-str="w5"></div></div>
+              <div id="term-work" class="page"><div data-str="w3"></div><div></div><div class="agent" data-str="k1"></div><div class="dim" data-str="k2"></div><div class="agent" data-str="k3"></div><div class="dim" data-str="k4"></div><div></div><div data-str="k5"></div></div>
+              <div id="term-refused" class="page"><div data-str="w3"></div><div class="dim" data-str="r0"></div><div></div><div data-str="r1"></div><div></div><div class="agent" data-str="r2"></div><div class="bad" data-str="r3"></div><div></div><div data-str="r4"></div></div>
+              <div id="term-check" class="page"><div data-str="c1"></div><div data-str="c2"></div><div class="ok" data-str="c3"></div><div class="ok" data-str="c4"></div><div class="ok" data-str="c5"></div><div data-str="c6"></div><div></div><div data-str="c7"></div><div class="bad" data-str="c8"></div></div>
+            </div>
+          </div>
+
+          <div id="badges" class="abs">
+            <div id="chip-ax" class="chip" data-str="chip_ax"></div>
+            <div id="chip-sr" class="chip" data-str="chip_sr"></div>
+          </div>
+
+          <div id="menu-locked-w" class="wrap">
+            <div id="menu-locked" class="menu">
+              <div data-str="m_locked"></div>
+              <div id="unlock-row"><i class="hl"></i><span class="lbl" data-str="m_unlock"></span></div>
+              <hr>
+              <div class="h" data-str="m_perm"></div>
+              <div data-str="m_ax"></div><div data-str="m_sr"></div><div data-str="m_im"></div>
+              <div data-str="m_check"></div>
+              <hr>
+              <div data-str="m_quit"></div>
+            </div>
+          </div>
+
+          <div id="menu-ready-w" class="wrap">
+            <div id="menu-ready" class="menu">
+              <div data-str="m_server"></div>
+              <div class="sub" data-str="m_agents"></div>
+              <div data-str="m_ready"></div>
+              <div id="lock-row"><i class="hl"></i><span class="lbl" data-str="m_lock"></span></div>
+              <hr>
+              <div class="h" data-str="m_perm"></div>
+              <div data-str="m_ax"></div><div data-str="m_sr"></div><div data-str="m_im"></div>
+              <hr>
+              <div class="sub" data-str="m_recent"></div>
+              <div data-str="m_quit"></div>
+            </div>
+          </div>
+
+          <div id="sheet-unlock-w" class="wrap">
+            <div id="sheet-unlock" class="sheet">
+              <div id="fp-unlock" class="fp"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 22a20 20 0 0 1 36 0M10 34a22 22 0 0 1 2-8M54 26a22 22 0 0 1 1 14M20 50c4-6 4-12 4-18a8 8 0 0 1 16 0c0 4 0 8-1 12M28 56c3-5 4-14 4-24M36 56c2-3 3-6 4-10M46 50c2-4 3-10 3-18a17 17 0 0 0-34-2c0 6 0 10-2 14"/></svg><img data-cut="icon.png" alt=""></div>
+              <div class="t" data-str="s_title"></div>
+              <div class="b" data-str="s_unlock"></div>
+              <div class="s" data-str="s_touch"></div>
+              <div class="btns"><div data-str="s_pw"></div><div data-str="s_cancel"></div></div>
+            </div>
+          </div>
+
+          <div id="sheet-approve-w" class="wrap">
+            <div id="sheet-approve" class="sheet">
+              <div id="fp-approve" class="fp"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 22a20 20 0 0 1 36 0M10 34a22 22 0 0 1 2-8M54 26a22 22 0 0 1 1 14M20 50c4-6 4-12 4-18a8 8 0 0 1 16 0c0 4 0 8-1 12M28 56c3-5 4-14 4-24M36 56c2-3 3-6 4-10M46 50c2-4 3-10 3-18a17 17 0 0 0-34-2c0 6 0 10-2 14"/></svg><img data-cut="icon.png" alt=""></div>
+              <div class="t" data-str="s_title"></div>
+              <div id="approve-who" class="b" data-str="s_approve"></div>
+              <div class="b path" data-str="s_path"></div>
+              <div class="s" data-str="s_touch"></div>
+              <div class="btns"><div data-str="s_pw"></div><div data-str="s_refuse"></div></div>
+            </div>
+          </div>
+
+          <!-- invisible tap targets, in screen px -->
+          <div id="t-icon" class="abs" style="left: 1012px; top: 5px; width: 24px; height: 20px"></div>
+          <div id="t-unlock" class="abs" style="left: 710px; top: 68px; width: 260px; height: 30px"></div>
+          <div id="t-lock" class="abs" style="left: 710px; top: 128px; width: 260px; height: 30px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="overlay">
+    <div id="endcard">
+      <img id="end-icon" data-cut="icon.png" alt="">
+      <div id="title" class="title" data-str="title"></div>
+      <div id="tagline" class="tagline" data-str="tagline"></div>
+      <div id="url" class="url" data-str="url"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/runtime/boot.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

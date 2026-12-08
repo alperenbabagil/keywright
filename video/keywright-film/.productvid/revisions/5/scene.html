@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keywright film</title>
+<style>
+  /* tokens: every colour of the film, light first, dark under data-theme */
+  :root {
+    --page: #0e1018;
+    --paper: #eef0f6;
+    --ink: #161a24;
+    --muted: #5d6475;
+    --accent: #3b5bdb;
+    --danger: #e03131;
+    --ok: #2f9e44;
+    --mac-body: #1d1f26;
+    --mac-edge: #3a3d48;
+    --mac-shadow: rgba(20, 24, 40, .38);
+    --alu: #c9ccd3;
+    --alu-dark: #a3a7b0;
+    --shoe: #e8590c;
+    --leg: #2b2e36;
+    --leg-back: #4a4e58;
+    --shoe-sole: #f8f9fa;
+    --wall-a: #4c6ef5;
+    --wall-b: #15aabf;
+    --bar: rgba(246, 247, 250, .80);
+    --bar-ink: #1b1d22;
+    --win-edge: rgba(0, 0, 0, .14);
+    --win-shadow: rgba(10, 14, 30, .35);
+    --title: #e9eaee;
+    --title-ink: #6a707c;
+    --dot-r: #ff5f57;
+    --dot-y: #febc2e;
+    --dot-g: #28c840;
+    --term: #1c1e24;
+    --term-ink: #e6e8ee;
+    --term-dim: #8a90a0;
+    --term-bad: #ff8787;
+    --term-agent: #ffa94d;
+    --calc: #2a2b30;
+    --calc-key: #4a4b52;
+    --calc-op: #ff9f0a;
+    --calc-ink: #ffffff;
+    --sheet: rgba(246, 246, 248, .99);
+    --sheet-ink: #16181d;
+    --btn: #ffffff;
+    --btn-edge: rgba(0, 0, 0, .16);
+    --btn-hi: #2f6fed;
+    --btn-hi-ink: #ffffff;
+    --rage: #ff0a2a;
+    --eye: #ffffff;
+    --pupil: #111111;
+    --room-wall: #e9e3d8;
+    --room-wall-low: #ddd5c6;
+    --base: #c8bda9;
+    --floor: #b98b5e;
+    --floor-line: #a7794d;
+    --desk: #8a5a36;
+    --desk-top: #a06a42;
+    --frame: #fbfaf7;
+    --frame-edge: #d6cfc2;
+    --sky-a: #74c0fc;
+    --sky-b: #d0ebff;
+    --cloud: #ffffff;
+    --hill: #69db7c;
+    --hill-b: #40c057;
+    --pot: #d9480f;
+    --leaf: #37b24d;
+    --sand: #fff3bf;
+    --fence: #f08c00;
+    --bot-a: #4dabf7;
+    --bot-b: #b197fc;
+    --bot-c: #63e6be;
+    --bot-ink: #1b1d22;
+    --card: #ffffff;
+    --card-ink: #16181d;
+    --card-edge: rgba(0, 0, 0, .12);
+    --beam: #3b5bdb;
+    --lock: #f59f00;
+    --hook-sub: #b4bac8;
+  }
+  :root[data-theme="dark"] {
+    --page: #000;
+    --paper: #12141c;
+    --ink: #eef0f6;
+    --muted: #a2a8b8;
+    --accent: #7c95ff;
+    --danger: #ff6b6b;
+    --ok: #69db7c;
+    --mac-body: #0b0c10;
+    --mac-edge: #4a4d58;
+    --mac-shadow: rgba(0, 0, 0, .65);
+    --alu: #868e96;
+    --alu-dark: #5c636a;
+    --shoe: #f76707;
+    --leg: #ced4da;
+    --leg-back: #9aa0aa;
+    --shoe-sole: #dee2e6;
+    --wall-a: #364fc7;
+    --wall-b: #0b7285;
+    --bar: rgba(30, 32, 40, .80);
+    --bar-ink: #f1f2f5;
+    --win-edge: rgba(255, 255, 255, .14);
+    --win-shadow: rgba(0, 0, 0, .6);
+    --title: #33353d;
+    --title-ink: #a0a6b2;
+    --dot-r: #ff5f57;
+    --dot-y: #febc2e;
+    --dot-g: #28c840;
+    --term: #15161a;
+    --term-ink: #e6e8ee;
+    --term-dim: #8a90a0;
+    --term-bad: #ff8787;
+    --term-agent: #ffa94d;
+    --calc: #1f2024;
+    --calc-key: #3d3e45;
+    --calc-op: #ff9f0a;
+    --calc-ink: #ffffff;
+    --sheet: rgba(44, 46, 54, .99);
+    --sheet-ink: #f1f2f5;
+    --btn: #4a4d58;
+    --btn-edge: rgba(255, 255, 255, .14);
+    --btn-hi: #2f6fed;
+    --btn-hi-ink: #ffffff;
+    --rage: #ff2d45;
+    --eye: #ffffff;
+    --pupil: #111111;
+    --room-wall: #2b2f3a;
+    --room-wall-low: #252832;
+    --base: #3a3f4c;
+    --floor: #5c4330;
+    --floor-line: #4d3727;
+    --desk: #4a3020;
+    --desk-top: #5e3d28;
+    --frame: #3d424f;
+    --frame-edge: #2a2e38;
+    --sky-a: #1c2a4a;
+    --sky-b: #3b4f7a;
+    --cloud: #8e9bb5;
+    --hill: #2b8a3e;
+    --hill-b: #237032;
+    --pot: #a63a0c;
+    --leaf: #2f9e44;
+    --sand: #3d3826;
+    --fence: #f59f00;
+    --bot-a: #4dabf7;
+    --bot-b: #b197fc;
+    --bot-c: #63e6be;
+    --bot-ink: #101114;
+    --card: #2c2f38;
+    --card-ink: #f1f2f5;
+    --card-edge: rgba(255, 255, 255, .14);
+    --beam: #7c95ff;
+    --lock: #fcc419;
+    --hook-sub: #8a90a0;
+  }
+  html, body { margin: 0; background: var(--page); }
+  #stage { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  .accent { font-style: normal; color: var(--accent); }
+  .abs, .wrap { position: absolute; }
+
+  /* ---------------- act 1: the room (world px) ---------------- */
+  #main { position: absolute; inset: 0; }
+  .rm { position: absolute; }
+  #sky { left: 2800px; top: -100px; width: 1400px; height: 1200px; z-index: 0; overflow: hidden;
+    background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); }
+  #sky .cloud { position: absolute; background: var(--cloud); border-radius: 999px; }
+  #sky .hill { position: absolute; border-radius: 50% 50% 0 0; }
+  .wallp { z-index: 2; background: var(--room-wall); }
+  #wall-top { left: -3600px; top: -2400px; width: 10800px; height: 2300px; }
+  #wall-left { left: -3600px; top: -100px; width: 6400px; height: 1600px; }
+  #wall-right { left: 4200px; top: -100px; width: 3000px; height: 1600px; }
+  #wainscot { left: -3600px; top: 1100px; width: 10800px; height: 400px; z-index: 3; background: var(--room-wall-low); }
+  #baseboard { left: -3600px; top: 1460px; width: 10800px; height: 40px; z-index: 3; background: var(--base); }
+  #frame { left: 2770px; top: -130px; width: 1460px; height: 1260px; z-index: 3; box-sizing: border-box;
+    border: 30px solid var(--frame); box-shadow: 0 0 0 4px var(--frame-edge); }
+  #sill { left: 2730px; top: 1100px; width: 1540px; height: 46px; z-index: 3; background: var(--frame); box-shadow: 0 6px 0 var(--frame-edge); }
+  #floor { left: -3600px; top: 1500px; width: 10800px; height: 1600px; z-index: 3;
+    background: repeating-linear-gradient(90deg, var(--floor) 0 236px, var(--floor-line) 236px 240px); }
+  #desk-top { left: -300px; top: 910px; width: 2520px; height: 44px; z-index: 4; background: var(--desk-top); border-radius: 6px; }
+  #desk-front { left: -260px; top: 954px; width: 2440px; height: 70px; z-index: 4; background: var(--desk); }
+  .desk-leg { top: 1024px; width: 64px; height: 476px; z-index: 4; background: var(--desk); }
+  #plant { left: 1760px; top: 640px; width: 220px; height: 270px; z-index: 4; }
+
+  /* the Mac robot: #bot moves through the room; #bot-body rises on its legs */
+  #bot { position: absolute; left: 372px; top: 60px; width: 1176px; height: 850px; z-index: 5; transform-origin: 50% 100%; }
+  #bot.behind { z-index: 1; }
+  #bot-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
+  #mac { position: absolute; left: 0; top: 0; padding: 18px; border-radius: 26px; background: var(--mac-body);
+    box-shadow: 0 0 0 2px var(--mac-edge) inset, 0 40px 90px -30px var(--mac-shadow); }
+  #neck { position: absolute; left: 528px; top: 748px; width: 120px; height: 84px; background: var(--alu-dark); }
+  #foot { position: absolute; left: 418px; top: 828px; width: 340px; height: 22px; border-radius: 6px 6px 3px 3px; background: var(--alu); }
+  /* legs hang from the hips (bot-body y 840); scene.js bends them: thigh 260, shin 230, sole 35 below the ankle */
+  .leg-w { position: absolute; top: 840px; width: 80px; height: 0; transform-origin: 40px 0; transform: scaleY(0); }
+  #leg-l-w { left: 508px; }
+  #leg-r-w { left: 588px; }
+  .leg { position: absolute; left: 0; top: 0; width: 80px; transform-origin: 40px 0; }
+  .leg .thigh { position: absolute; left: 0; top: -40px; width: 80px; height: 340px; border-radius: 40px; background: var(--leg); }
+  .shin { position: absolute; left: 0; top: 260px; width: 80px; transform-origin: 40px 0; }
+  .shin i { position: absolute; left: 4px; top: -36px; width: 72px; height: 290px; border-radius: 36px; background: var(--leg); }
+  .shin b { position: absolute; left: -15px; top: 195px; width: 170px; height: 70px; border-radius: 34px 60px 16px 20px; background: var(--shoe);
+    box-shadow: inset 0 -16px 0 var(--shoe-sole); transform-origin: 55px 35px; }
+  #leg-r-w .thigh, #leg-r-w .shin i { background: var(--leg-back); }
+
+  #screen { position: relative; width: 1140px; height: 712px; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(135deg, var(--wall-a), var(--wall-b)); }
+  #menubar { left: 0; right: 0; top: 0; height: 30px; background: var(--bar); color: var(--bar-ink);
+    display: flex; align-items: center; gap: 22px; padding: 0 16px; font-size: 15px; box-sizing: border-box; }
+  #menubar b { font-weight: 700; }
+  #menubar .right { margin-left: auto; }
+  .window { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--win-edge), 0 24px 50px -16px var(--win-shadow); }
+  .titlebar { height: 34px; background: var(--title); display: flex; align-items: center; padding: 0 14px; gap: 8px;
+    font-size: 14px; color: var(--title-ink); position: relative; }
+  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .titlebar i:nth-child(1) { background: var(--dot-r); }
+  .titlebar i:nth-child(2) { background: var(--dot-y); }
+  .titlebar i:nth-child(3) { background: var(--dot-g); }
+  .titlebar span { position: absolute; left: 0; right: 0; text-align: center; }
+  #terminal { left: 34px; top: 58px; width: 560px; height: 600px; }
+  /* the other agents' windows, a 2x2 grid right of the terminal */
+  .aw { width: 248px; height: 250px; }
+  #aw-cursor { left: 612px; top: 52px; }
+  #aw-codex { left: 872px; top: 52px; }
+  #aw-windsurf { left: 612px; top: 316px; }
+  #aw-gemini { left: 872px; top: 316px; }
+  .aw .titlebar { font-size: 13px; }
+  .aw .titlebar span { left: 50px; }
+  .aw .ab { height: 216px; background: var(--term); display: flex; }
+  .aw .side { width: 48px; background: var(--mac-edge); padding: 14px 8px; box-sizing: border-box; }
+  .aw .code { flex: 1; padding: 14px 12px; box-sizing: border-box; }
+  .aw u { display: block; height: 9px; border-radius: 5px; margin-bottom: 10px; background: var(--term-dim); text-decoration: none; }
+  .aw .side u { height: 7px; margin-bottom: 11px; }
+  .aw .pr { font: 700 20px/1 "SF Mono", Menlo, ui-monospace, monospace; color: var(--term-agent); margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
+  .aw .pr u { margin: 0; height: 10px; background: var(--term-ink); }
+  .aw .chat { margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--mac-edge); }
+  .aw .cur { width: 10px; height: 20px; background: var(--term-ink); display: block; }
+  #term-body { position: relative; height: 566px; background: var(--term); padding: 18px 20px; box-sizing: border-box;
+    font: 500 21px/1.55 "SF Mono", Menlo, ui-monospace, monospace; color: var(--term-ink); }
+  #term-body > div { min-height: 1.55em; white-space: pre; }
+  .dim { color: var(--term-dim); }
+  .bad { color: var(--term-bad); }
+  .agent { color: var(--term-agent); }
+
+  /* the permission prompt the agent clicks through */
+  #perm-w { left: 410px; top: 150px; }
+  #perm { width: 390px; background: var(--sheet); color: var(--sheet-ink); border-radius: 14px; padding: 22px 22px 18px;
+    box-sizing: border-box; box-shadow: 0 0 0 1px var(--win-edge), 0 30px 70px -20px var(--win-shadow); text-align: center; }
+  #perm .ico { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 14px; background: var(--term); color: var(--term-ink);
+    font: 700 24px/64px "SF Mono", Menlo, monospace; }
+  #perm .t { font-size: 21px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+  #perm .b { font-size: 16px; line-height: 1.4; margin-bottom: 16px; }
+  #perm .btns { display: flex; gap: 10px; }
+  #perm .btns div { flex: 1; font-size: 18px; padding: 7px 0; border-radius: 7px; background: var(--btn); box-shadow: 0 0 0 1px var(--btn-edge); position: relative; }
+  #perm .btns .hl { position: absolute; inset: 0; border-radius: 7px; background: var(--btn-hi); opacity: var(--lit, 0); }
+  #perm .btns .lbl { position: relative; color: color-mix(in oklab, var(--sheet-ink), var(--btn-hi-ink) calc(var(--lit, 0) * 100%)); }
+
+  /* the monster face on the screen */
+  #rage { left: 0; top: 0; width: 1140px; height: 712px; background: color-mix(in oklab, var(--rage) 62%, transparent); }
+  #face { left: 0; top: 0; width: 1140px; height: 712px; }
+
+  /* ---------------- act 2: the playground (world px, camera back at 960,540) ---------------- */
+  #play { position: absolute; inset: 0; }
+  #yard { left: 110px; top: 150px; width: 660px; height: 640px; box-sizing: border-box; border-radius: 34px;
+    background: var(--sand); border: 10px dashed var(--fence); }
+  #yard-tag { left: 140px; top: 90px; font-size: 40px; font-weight: 750; color: var(--fence); }
+  .bot-w { position: absolute; width: 150px; height: 170px; transform-origin: 50% 100%; }
+  .agentbot { width: 150px; height: 170px; display: block; }
+  .agentbot .happy { opacity: 0; }
+  .glad .agentbot .happy { opacity: 1; }
+  .glad .agentbot .plain { opacity: 0; }
+  #b1-w { left: 180px; top: 270px; }
+  #b2-w { left: 430px; top: 330px; }
+  #b3-w { left: 250px; top: 540px; }
+  #gatebar { left: 752px; top: 350px; width: 28px; height: 380px; border-radius: 14px; background: var(--danger); transform-origin: 50% 0; }
+  #kw-w { left: 810px; top: 360px; width: 200px; }
+  #kw-icon-big { width: 200px; height: 200px; display: block; }
+  #kw-name { left: 760px; top: 572px; width: 300px; text-align: center; font-size: 44px; font-weight: 750; }
+  #padlock { left: 952px; top: 470px; width: 96px; height: 110px; transform-origin: 50% 100%; }
+  #fp-badge { left: 846px; top: 168px; width: 128px; height: 128px; border-radius: 50%; background: var(--card);
+    box-shadow: 0 0 0 4px var(--card-edge), 0 20px 40px -14px var(--win-shadow); }
+  #fp-badge svg { position: absolute; left: 22px; top: 22px; width: 84px; height: 84px; color: var(--danger);
+    transform: scale(calc(1 + var(--pulse, 0) * .14)); }
+  #fp-ok { left: 0; top: 0; width: 128px; height: 128px; border-radius: 50%; background: var(--ok); color: var(--card);
+    font-size: 80px; font-weight: 800; line-height: 128px; text-align: center; }
+  #beam { left: 1030px; top: 452px; width: 200px; height: 16px; transform-origin: 0 50%;
+    background: repeating-linear-gradient(90deg, var(--beam) 0 26px, transparent 26px 40px); border-radius: 8px; }
+
+  #mini { left: 1240px; top: 200px; }
+  #mini-mac { padding: 12px; border-radius: 20px; background: var(--mac-body); box-shadow: 0 0 0 2px var(--mac-edge) inset, 0 30px 60px -24px var(--mac-shadow); }
+  #mini-screen { position: relative; width: 560px; height: 350px; border-radius: 8px; overflow: hidden;
+    background: linear-gradient(135deg, var(--wall-a), var(--wall-b)); }
+  #mini-neck { margin: 0 auto; width: 90px; height: 60px; background: var(--alu-dark); }
+  #mini-foot { margin: 0 auto; width: 250px; height: 16px; border-radius: 5px; background: var(--alu); }
+  #mcalc { left: 160px; top: 40px; width: 240px; height: 280px; background: var(--calc); }
+  #mcalc .titlebar { background: var(--calc); height: 26px; }
+  #mcalc-d { position: relative; height: 84px; }
+  .mval { position: absolute; left: 0; right: 0; bottom: 4px; padding-right: 18px; text-align: right; font-size: 60px; font-weight: 300; color: var(--calc-ink); background: var(--calc); }
+  #mcalc-k { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 6px 14px; }
+  #mcalc-k i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--calc-key); }
+  #mcalc-k i.op { background: var(--calc-op); }
+  #mcursor { left: 330px; top: 300px; width: 34px; height: 40px; }
+
+  .card { position: absolute; background: var(--card); color: var(--card-ink); border-radius: 18px; padding: 16px 22px;
+    box-shadow: 0 0 0 2px var(--card-edge), 0 18px 40px -14px var(--win-shadow); white-space: pre-line;
+    font-size: 36px; font-weight: 650; line-height: 1.2; }
+  #note { left: 360px; top: 190px; width: 360px; box-sizing: border-box; }
+  #result { left: 1360px; top: 300px; }
+  #note-b { left: 130px; top: 148px; }
+  #result-b { left: 1360px; top: 410px; }
+  #result .accent, #result-b .accent { color: var(--ok); }
+  .bad-note { width: 320px; box-sizing: border-box; left: 215px; }
+  #note2 { top: 360px; }
+  #note3 { top: 480px; }
+  #note4 { top: 600px; }
+  .nx { left: 270px; top: -30px; width: 72px; height: 72px; border-radius: 50%; background: var(--danger); color: var(--card);
+    font-size: 48px; font-weight: 800; line-height: 72px; text-align: center; }
+
+  /* the Mac's menu bar with Keywright's menu (lock beat) */
+  #pmenubar { left: 0; top: -20px; width: 1920px; height: 84px; box-sizing: border-box; padding: 20px 36px 0; display: flex;
+    align-items: center; justify-content: flex-end; gap: 30px; background: var(--sheet); color: var(--sheet-ink);
+    box-shadow: 0 2px 0 var(--card-edge); font-size: 36px; font-weight: 600; }
+  #mb-kw { width: 50px; height: 50px; display: block; border-radius: 10px; }
+  #kwmenu { left: 1150px; top: 74px; width: 720px; box-sizing: border-box; padding: 12px; border-radius: 18px;
+    background: var(--sheet); color: var(--sheet-ink); transform-origin: 85% 0;
+    box-shadow: 0 0 0 2px var(--card-edge), 0 30px 60px -20px var(--win-shadow); }
+  #kwmenu .mh { padding: 8px 20px 14px; font-size: 36px; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--card-edge); margin-bottom: 8px; }
+  #kwmenu .mi { position: relative; display: flex; justify-content: space-between; padding: 12px 20px; font-size: 40px; font-weight: 600; }
+  #kwmenu .mi .hl { position: absolute; inset: 0; border-radius: 10px; background: var(--btn-hi); opacity: var(--lit, 0); }
+  #kwmenu .mi span { position: relative; color: color-mix(in oklab, var(--sheet-ink), var(--btn-hi-ink) calc(var(--lit, 0) * 100%)); }
+  #kwmenu .mh, #kwmenu .stk { display: grid; }
+  #kwmenu .mh > span, #kwmenu .stk > span { grid-area: 1 / 1; }
+  #pcursor { left: 0; top: 0; width: 44px; height: 52px; }
+
+  /* ---------------- overlay ---------------- */
+  #hookcard { position: absolute; inset: 0; background: var(--page); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; }
+  #hook-tools { font-size: 46px; font-weight: 650; color: var(--hook-sub); letter-spacing: -.01em; }
+  #hook-text { font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-align: center; color: var(--paper);
+    white-space: pre-line; }
+  #hook-text .accent { color: var(--danger); }
+  .pv-tap { background: color-mix(in oklab, var(--accent) 40%, transparent); box-shadow: 0 0 0 3px var(--accent); }
+  .pv-caption { font-size: 54px; font-weight: 750; line-height: 1.12; letter-spacing: -.02em; max-width: 1500px;
+    box-sizing: border-box; padding: .2em .5em; border-radius: .3em; background: var(--pv-backdrop-base, var(--paper)); color: var(--ink); }
+  #endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
+  #end-icon { width: 170px; height: 170px; }
+  .title { font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .tagline { font-size: 54px; color: var(--muted); font-weight: 650; }
+  .url { font-size: 36px; color: var(--muted); font-family: "SF Mono", Menlo, ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="main">
+      <!-- the room: sky behind the window, wall pieces around it, floor, desk -->
+      <div id="sky" class="rm">
+        <div class="cloud" style="left: 160px; top: 160px; width: 360px; height: 110px"></div>
+        <div class="cloud" style="left: 820px; top: 300px; width: 280px; height: 90px"></div>
+        <div class="hill" style="left: -200px; top: 860px; width: 1100px; height: 700px; background: var(--hill)"></div>
+        <div class="hill" style="left: 600px; top: 930px; width: 1200px; height: 700px; background: var(--hill-b)"></div>
+      </div>
+      <div id="wall-top" class="rm wallp"></div>
+      <div id="wall-left" class="rm wallp"></div>
+      <div id="wall-right" class="rm wallp"></div>
+      <div id="wainscot" class="rm"></div>
+      <div id="baseboard" class="rm"></div>
+      <div id="frame" class="rm"></div>
+      <div id="sill" class="rm"></div>
+      <div id="floor" class="rm"></div>
+      <div id="desk-top" class="rm"></div>
+      <div id="desk-front" class="rm"></div>
+      <div class="rm desk-leg" style="left: -200px"></div>
+      <div class="rm desk-leg" style="left: 2060px"></div>
+      <svg id="plant" class="rm" viewBox="0 0 220 270">
+        <path d="M110 150 C60 120 30 60 50 20 C90 40 110 90 110 150 Z" fill="var(--leaf)"/>
+        <path d="M110 150 C150 110 190 80 200 30 C150 40 120 90 110 150 Z" fill="var(--leaf)"/>
+        <path d="M110 160 C80 130 20 120 0 90 C50 80 100 110 110 160 Z" fill="var(--leaf)"/>
+        <path d="M50 150 H170 L155 270 H65 Z" fill="var(--pot)"/>
+      </svg>
+
+      <div id="bot">
+        <div id="bot-body">
+          <div id="leg-r-w" class="leg-w"><div id="leg-r" class="leg"><i class="thigh"></i><div id="shin-r" class="shin"><i></i><b id="shoe-r"></b></div></div></div>
+          <div id="leg-l-w" class="leg-w"><div id="leg-l" class="leg"><i class="thigh"></i><div id="shin-l" class="shin"><i></i><b id="shoe-l"></b></div></div></div>
+          <div id="neck"></div>
+          <div id="foot"></div>
+          <div id="mac">
+            <div id="screen" data-pv-checks="off">
+              <div id="menubar" class="abs">
+                <b data-str="mb_app"></b><span data-str="mb_1"></span><span data-str="mb_2"></span><span data-str="mb_3"></span>
+                <span class="right" data-str="mb_clock"></span>
+              </div>
+              <div id="aw-cursor" class="window abs aw"><div class="titlebar"><i></i><i></i><i></i><span data-str="win_cursor"></span></div><div class="ab"><div class="side"><u></u><u style="width:70%"></u><u></u><u style="width:60%"></u><u></u></div><div class="code"><u style="width:90px; margin-left:0px; background:var(--accent)"></u><u style="width:110px; margin-left:14px; background:var(--term-dim)"></u><u style="width:70px; margin-left:14px; background:var(--ok)"></u><u style="width:120px; margin-left:28px; background:var(--term-dim)"></u><div class="chat"><u style="width:120px; background: var(--term-agent)"></u><u style="width:90px; background: var(--term-bad)"></u></div></div></div></div>
+              <div id="aw-codex" class="window abs aw"><div class="titlebar"><i></i><i></i><i></i><span data-str="win_codex"></span></div><div class="ab"><div class="code"><div class="pr"><span data-str="prompt_gt"></span><u style="width:110px"></u></div><u style="width:150px; background: var(--term-agent)"></u><u style="width:120px"></u><u style="width:90px; background: var(--term-agent)"></u><u style="width:90px; background: var(--term-bad)"></u><b class="cur"></b></div></div></div>
+              <div id="aw-windsurf" class="window abs aw"><div class="titlebar"><i></i><i></i><i></i><span data-str="win_windsurf"></span></div><div class="ab"><div class="side"><u></u><u style="width:70%"></u><u></u><u style="width:60%"></u><u></u></div><div class="code"><u style="width:70px; margin-left:0px; background:var(--accent)"></u><u style="width:120px; margin-left:14px; background:var(--term-dim)"></u><u style="width:100px; margin-left:28px; background:var(--ok)"></u><u style="width:80px; margin-left:14px; background:var(--term-dim)"></u><div class="chat"><u style="width:120px; background: var(--term-agent)"></u><u style="width:90px; background: var(--term-bad)"></u></div></div></div></div>
+              <div id="aw-gemini" class="window abs aw"><div class="titlebar"><i></i><i></i><i></i><span data-str="win_gemini"></span></div><div class="ab"><div class="code"><div class="pr"><span data-str="prompt_gt"></span><u style="width:90px"></u></div><u style="width:130px; background: var(--term-agent)"></u><u style="width:140px"></u><u style="width:110px; background: var(--term-agent)"></u><u style="width:110px; background: var(--term-bad)"></u><b class="cur"></b></div></div></div>
+              <div id="terminal" class="window abs">
+                <div class="titlebar"><i></i><i></i><i></i><span data-str="term_title"></span></div>
+                <div id="term-body">
+                  <div data-str="d0"></div>
+                  <div></div>
+                  <div id="d1a" class="agent" data-str="d1a"></div><div id="d1b" class="dim" data-str="d1b"></div>
+                  <div id="d2a" class="agent" data-str="d2a"></div><div id="d2b" class="dim" data-str="d2b"></div>
+                  <div id="d3a" class="agent" data-str="d3a"></div><div id="d3b" class="bad" data-str="d3b"></div>
+                  <div id="d4a" class="agent" data-str="d4a"></div><div id="d4b" class="bad" data-str="d4b"></div>
+                </div>
+              </div>
+              <div id="perm-w" class="wrap">
+                <div id="perm">
+                  <div class="ico" data-str="perm_ico"></div>
+                  <div class="t" data-str="perm_t"></div>
+                  <div class="b" data-str="perm_b"></div>
+                  <div class="btns"><div><span class="lbl" data-str="perm_no"></span></div><div id="allow"><i class="hl"></i><span class="lbl" data-str="perm_yes"></span></div></div>
+                </div>
+              </div>
+              <div id="rage" class="abs"></div>
+              <svg id="face" class="abs" viewBox="0 0 1140 712">
+                <g id="eye-l"><ellipse cx="380" cy="300" rx="120" ry="95" fill="var(--eye)"/><circle cx="410" cy="320" r="44" fill="var(--pupil)"/></g>
+                <g id="eye-r"><ellipse cx="760" cy="300" rx="120" ry="95" fill="var(--eye)"/><circle cx="730" cy="320" r="44" fill="var(--pupil)"/></g>
+                <path d="M230 170 L520 250 L520 205 L250 125 Z M910 170 L620 250 L620 205 L890 125 Z" fill="var(--pupil)"/>
+                <path d="M330 500 L810 500 L790 610 L350 610 Z" fill="var(--pupil)"/>
+                <path d="M350 500 L390 550 L430 500 L470 550 L510 500 L550 550 L590 500 L630 550 L670 500 L710 550 L750 500 L790 550 L810 500 Z" fill="var(--eye)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="play">
+      <div id="yard-tag" class="abs" data-str="yard"></div>
+      <div id="yard" class="abs"></div>
+      <div id="gatebar" class="abs"></div>
+      <div id="b1-w" class="bot-w"><div id="b1"><svg class="agentbot" viewBox="0 0 150 170"><line x1="75" y1="8" x2="75" y2="34" stroke="var(--bot-ink)" stroke-width="6"/><circle cx="75" cy="8" r="8" fill="var(--danger)"/><rect x="10" y="34" width="130" height="104" rx="30" fill="var(--bot-a)"/><g class="plain"><circle cx="50" cy="80" r="12" fill="var(--bot-ink)"/><circle cx="100" cy="80" r="12" fill="var(--bot-ink)"/></g><g class="happy" fill="none" stroke="var(--bot-ink)" stroke-width="7" stroke-linecap="round"><path d="M38 84 Q50 68 62 84"/><path d="M88 84 Q100 68 112 84"/></g><path d="M55 108 Q75 122 95 108" fill="none" stroke="var(--bot-ink)" stroke-width="6" stroke-linecap="round"/><rect x="40" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/><rect x="88" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/></svg></div></div>
+      <div id="b2-w" class="bot-w"><div id="b2"><svg class="agentbot" viewBox="0 0 150 170"><line x1="75" y1="8" x2="75" y2="34" stroke="var(--bot-ink)" stroke-width="6"/><circle cx="75" cy="8" r="8" fill="var(--danger)"/><rect x="10" y="34" width="130" height="104" rx="30" fill="var(--bot-b)"/><g class="plain"><circle cx="50" cy="80" r="12" fill="var(--bot-ink)"/><circle cx="100" cy="80" r="12" fill="var(--bot-ink)"/></g><g class="happy" fill="none" stroke="var(--bot-ink)" stroke-width="7" stroke-linecap="round"><path d="M38 84 Q50 68 62 84"/><path d="M88 84 Q100 68 112 84"/></g><path d="M55 108 Q75 122 95 108" fill="none" stroke="var(--bot-ink)" stroke-width="6" stroke-linecap="round"/><rect x="40" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/><rect x="88" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/></svg></div></div>
+      <div id="b3-w" class="bot-w"><div id="b3"><svg class="agentbot" viewBox="0 0 150 170"><line x1="75" y1="8" x2="75" y2="34" stroke="var(--bot-ink)" stroke-width="6"/><circle cx="75" cy="8" r="8" fill="var(--danger)"/><rect x="10" y="34" width="130" height="104" rx="30" fill="var(--bot-c)"/><g class="plain"><circle cx="50" cy="80" r="12" fill="var(--bot-ink)"/><circle cx="100" cy="80" r="12" fill="var(--bot-ink)"/></g><g class="happy" fill="none" stroke="var(--bot-ink)" stroke-width="7" stroke-linecap="round"><path d="M38 84 Q50 68 62 84"/><path d="M88 84 Q100 68 112 84"/></g><path d="M55 108 Q75 122 95 108" fill="none" stroke="var(--bot-ink)" stroke-width="6" stroke-linecap="round"/><rect x="40" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/><rect x="88" y="142" width="22" height="28" rx="8" fill="var(--bot-ink)"/></svg></div></div>
+
+      <div id="kw-w" class="wrap"><img id="kw-icon-big" data-cut="icon.png" alt=""></div>
+      <div id="kw-name" class="abs" data-str="title"></div>
+      <svg id="padlock" class="abs" viewBox="0 0 96 110"><path d="M24 50 V34 a24 24 0 0 1 48 0 V50" fill="none" stroke="var(--lock)" stroke-width="12"/><rect x="6" y="48" width="84" height="60" rx="14" fill="var(--lock)"/><circle cx="48" cy="74" r="9" fill="var(--bot-ink)"/></svg>
+      <div id="fp-badge" class="abs">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 22a20 20 0 0 1 36 0M10 34a22 22 0 0 1 2-8M54 26a22 22 0 0 1 1 14M20 50c4-6 4-12 4-18a8 8 0 0 1 16 0c0 4 0 8-1 12M28 56c3-5 4-14 4-24M36 56c2-3 3-6 4-10M46 50c2-4 3-10 3-18a17 17 0 0 0-34-2c0 6 0 10-2 14"/></svg>
+        <div id="fp-ok" class="abs" data-str="check"></div>
+      </div>
+      <div id="beam" class="abs"></div>
+
+      <div id="mini" class="wrap">
+        <div id="mini-mac"><div id="mini-screen">
+          <div id="mcalc" class="window abs">
+            <div class="titlebar"><i></i><i></i><i></i></div>
+            <div id="mcalc-d"><div id="mval-a" class="mval" data-str="calc_a"></div><div id="mval-b" class="mval" data-str="calc_b"></div></div>
+            <div id="mcalc-k"><i></i><i></i><i></i><i class="op"></i><i></i><i></i><i></i><i class="op"></i><i></i><i></i><i></i><i class="op"></i></div>
+          </div>
+          <svg id="mcursor" class="abs" viewBox="0 0 34 40"><path d="M3 2 L3 32 L11 25 L17 38 L23 35 L17 23 L29 23 Z" fill="var(--pupil)" stroke="var(--eye)" stroke-width="3" stroke-linejoin="round"/></svg>
+        </div></div>
+        <div id="mini-neck"></div><div id="mini-foot"></div>
+      </div>
+
+      <div id="note" class="card" data-str="note"></div>
+      <div id="note-b" class="card" data-str="note_b"></div>
+      <div id="result" class="card" data-str="result"></div>
+      <div id="result-b" class="card" data-str="result_b"></div>
+      <div id="note2" class="card bad-note"><span data-str="note2"></span><div id="nx2" class="abs nx" data-str="nope"></div></div>
+      <div id="note3" class="card bad-note"><span data-str="note3"></span><div id="nx3" class="abs nx" data-str="nope"></div></div>
+      <div id="note4" class="card bad-note"><span data-str="note4"></span><div id="nx4" class="abs nx" data-str="nope"></div></div>
+
+      <div id="pmenubar" class="abs"><img id="mb-kw" data-cut="icon.png" alt=""><span data-str="mb_clock"></span></div>
+      <div id="kwmenu" class="abs">
+        <div class="mh"><span id="kh-on" data-str="km_head"></span><span id="kh-off" data-str="km_head_off"></span></div>
+        <div id="mi-lock" class="mi"><i class="hl"></i><span class="stk"><span id="kl-on" data-str="km_lock"></span><span id="kl-off" data-str="km_unlock"></span></span></div>
+        <div id="mi-auto" class="mi"><i class="hl"></i><span data-str="km_auto"></span></div>
+      </div>
+      <svg id="pcursor" class="abs" viewBox="0 0 34 40"><path d="M3 2 L3 32 L11 25 L17 38 L23 35 L17 23 L29 23 Z" fill="var(--pupil)" stroke="var(--eye)" stroke-width="3" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div id="overlay">
+    <div id="hookcard"><div id="hook-text" data-str="hook_title"></div><div id="hook-tools" data-str="hook_tools"></div></div>
+    <div id="endcard">
+      <img id="end-icon" data-cut="icon.png" alt="">
+      <div id="title-end" class="title" data-str="title"></div>
+      <div id="tagline" class="tagline" data-str="tagline"></div>
+      <div id="url" class="url" data-str="url"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/runtime/boot.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "n": 8,
+  "summary": "Redesigned: one big window at a time slides through the same slot (in from the right, out to the left): claude terminal (screencapture, 3.4–5.2 s), Codex on 'type' (keystroke into Passwords), Cursor on 'click' (its 'click Allow' command), Antigravity on 'itself' (uploading s.png), then Windsurf (mailing it). The system permission prompt stays on the right the whole time. Its app name follows the window (Terminal → Cursor → Antigravity → Windsurf; Codex runs in Terminal), and each agent clicks Allow for itself.",
+  "createdAt": "2026-11-09T11:18:54.070Z",
+  "files": [
+    "scene.html",
+    "scene.js",
+    "strings/en.json",
+    "timeline.json"
+  ],
+  "conversation": "c2",
+  "span": {
+    "start": 3.1666666666666665,
+    "end": 8.833333333333334
+  },
+  "flags": [
+    {
+      "kind": "outside-span",
+      "path": "tracks.perm",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.terminal",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.aw-codex",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.aw-cursor",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.aw-ag",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.aw-windsurf",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.pt-term",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.pt-cu",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.pt-ag",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.pt-ws",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.pi-term",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "outside-span",
+      "path": "tracks.pi-ide",
+      "message": "a keyframe at 0.00 s changed, outside 2.67 s–9.33 s"
+    },
+    {
+      "kind": "file",
+      "path": "scene.html <style>",
+      "message": "styles changed; they may affect elements outside the selection"
+    }
+  ],
+  "base": 7,
+  "message": "m14"
+}

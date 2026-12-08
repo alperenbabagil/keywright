@@ -1,0 +1,37 @@
+[
+  {
+    "word": "It",
+    "start": 0,
+    "end": 0.413
+  },
+  {
+    "word": "sees",
+    "start": 0.413,
+    "end": 0.69
+  },
+  {
+    "word": "your",
+    "start": 0.737,
+    "end": 0.787
+  },
+  {
+    "word": "screen",
+    "start": 0.787,
+    "end": 1.36
+  },
+  {
+    "word": "clicks",
+    "start": 1.7,
+    "end": 1.78
+  },
+  {
+    "word": "and",
+    "start": 1.86,
+    "end": 1.98
+  },
+  {
+    "word": "types",
+    "start": 1.98,
+    "end": 2.38
+  }
+]

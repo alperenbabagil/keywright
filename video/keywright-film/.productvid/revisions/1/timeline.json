@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 30,
+    "dur": 6,
+    "fidelity": "real",
+    "music": "audio/music.wav"
+  },
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Intro",
+      "start": 0,
+      "end": 3.2
+    },
+    {
+      "id": "end",
+      "title": "End card",
+      "start": 3.2,
+      "end": 6
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 0.8,
+      "intent": "the phone slides in under the hook line",
+      "focus": [
+        "phone"
+      ]
+    },
+    {
+      "id": "show",
+      "start": 0.8,
+      "end": 3.2,
+      "intent": "one clear step: the caption lands, a tap on the button opens the next screen",
+      "focus": [
+        "phone"
+      ]
+    },
+    {
+      "id": "title",
+      "start": 3.2,
+      "end": 4.2,
+      "intent": "the screen gives way to the title"
+    },
+    {
+      "id": "close",
+      "start": 4.2,
+      "end": 6,
+      "intent": "the tagline arrives and the card rests"
+    }
+  ],
+  "tracks": {
+    "main": [
+      {
+        "t": "intro.end",
+        "opacity": 1
+      },
+      {
+        "t": "intro.end+0.3",
+        "opacity": 0,
+        "ease": "inQuad"
+      }
+    ]
+  },
+  "moves": [
+    {
+      "move": "reveal",
+      "target": "phone",
+      "t": "intro.start+0.2",
+      "from": "below",
+      "distance": 140,
+      "dur": 0.7
+    },
+    {
+      "move": "tap",
+      "target": "tap-target",
+      "t": "intro.end-0.9"
+    },
+    {
+      "move": "crossfade",
+      "from": "shot-home",
+      "to": "shot-detail",
+      "t": "intro.end-0.75",
+      "dur": 0.3
+    },
+    {
+      "move": "reveal",
+      "target": "endcard",
+      "t": "intro.end+0.35",
+      "from": "fade",
+      "dur": 0.5
+    },
+    {
+      "move": "reveal",
+      "target": "tagline",
+      "t": "title.end",
+      "from": "below",
+      "distance": 24,
+      "dur": 0.5
+    }
+  ],
+  "camera": [
+    {
+      "t": 1.1,
+      "x": 960,
+      "y": 540,
+      "zoom": 1
+    },
+    {
+      "t": 1.9,
+      "x": 960,
+      "y": 540,
+      "zoom": 1.08,
+      "ease": "inOutCubic"
+    }
+  ],
+  "captions": [
+    {
+      "key": "hook",
+      "t": 0.2,
+      "until": 1.8,
+      "anchor": "right-of:phone"
+    },
+    {
+      "key": "cap_one",
+      "t": 1.9,
+      "until": 3.2,
+      "anchor": "right-of:phone"
+    }
+  ],
+  "sfx": [
+    {
+      "name": "whoosh",
+      "t": "intro.start+0.2",
+      "gain": 0.5
+    },
+    {
+      "name": "tap",
+      "t": "intro.end-0.9"
+    },
+    {
+      "name": "chime",
+      "t": "intro.end+0.35",
+      "gain": 0.6
+    }
+  ],
+  "voice": [],
+  "custom": []
+}

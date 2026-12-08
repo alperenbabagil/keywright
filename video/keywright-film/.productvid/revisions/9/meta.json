@@ -1,0 +1,165 @@
+{
+  "n": 9,
+  "summary": "Slower: each app now has about 2 s (0.5 s slides), so this part runs 3.4–14.6 s and the film is 49.4 s. To keep it from going quiet, the line is split per app: 'It can watch your screen,' (Claude Code) / 'type anywhere,' (Codex) / 'and click Allow for itself.' (Cursor) / new: 'Then it sends what it sees, anywhere.' (Antigravity, Windsurf). Sharper: all five windows are now drawn at full size instead of being scaled up 2.3×. Realistic: Claude Code (welcome box, ⏺ Bash/Read tool lines, input box, 'bypass permissions on'), Codex (header box with approval: never / sandbox: danger-full-access, the highlighted › prompt, Working…), Cursor and Windsurf as full editors (activity bar, explorer, app.ts / mail.ts with code, Agent pane with a Run command card and Auto-run / Cascade with Write|Chat and Turbo auto-run), Antigravity Agent Manager (inbox, workspaces, task checklist, a browser preview uploading to paste.sh). Resolution: export can render at 2160p (4K); I'll use that when you ask for the MP4.",
+  "createdAt": "2026-11-09T11:26:04.324Z",
+  "files": [
+    "scene.html",
+    "scene.js",
+    "strings/en.json",
+    "timeline.json"
+  ],
+  "conversation": "c2",
+  "span": {
+    "start": 0,
+    "end": 49.4
+  },
+  "flags": [
+    {
+      "kind": "file",
+      "path": "meta",
+      "message": "meta changed (size, frame rate, duration or variants)"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:d3a",
+      "message": "string \"d3a\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:d3b",
+      "message": "string \"d3b\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:d4a",
+      "message": "string \"d4a\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:d4b",
+      "message": "string \"d4b\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_danger",
+      "message": "string \"vo_danger\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cu_tab",
+      "message": "string \"cu_tab\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cu_btn",
+      "message": "string \"cu_btn\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cu_input",
+      "message": "string \"cu_input\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cu_mode",
+      "message": "string \"cu_mode\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ws_mode",
+      "message": "string \"ws_mode\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ws_step1",
+      "message": "string \"ws_step1\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ws_step2",
+      "message": "string \"ws_step2\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ws_input",
+      "message": "string \"ws_input\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cx_title",
+      "message": "string \"cx_title\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cx_dir",
+      "message": "string \"cx_dir\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cx_appr",
+      "message": "string \"cx_appr\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cx_user",
+      "message": "string \"cx_user\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:cx_prompt",
+      "message": "string \"cx_prompt\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ag_ws",
+      "message": "string \"ag_ws\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ag_demo",
+      "message": "string \"ag_demo\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ag_s1",
+      "message": "string \"ag_s1\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ag_s2",
+      "message": "string \"ag_s2\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ag_s3",
+      "message": "string \"ag_s3\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:ag_input",
+      "message": "string \"ag_input\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_danger2",
+      "message": "string \"vo_danger2\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_danger3",
+      "message": "string \"vo_danger3\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "other-element",
+      "path": "strings/en.json:vo_danger4",
+      "message": "string \"vo_danger4\" changed but is not shown by the selection or a caption in the window"
+    },
+    {
+      "kind": "file",
+      "path": "scene.html <style>",
+      "message": "styles changed; they may affect elements outside the selection"
+    }
+  ],
+  "base": 8,
+  "message": "m16"
+}

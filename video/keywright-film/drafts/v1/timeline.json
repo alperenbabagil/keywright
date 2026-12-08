@@ -1,0 +1,635 @@
+{
+ "meta": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30,
+  "dur": 36,
+  "fidelity": "drawn",
+  "music": "audio/music.wav",
+  "musicGain": 0.4,
+  "poster": "approve.start+2.4",
+  "formats": [
+   "web"
+  ]
+ },
+ "sections": [
+  {
+   "id": "problem",
+   "title": "The problem",
+   "start": 0,
+   "end": 6.6
+  },
+  {
+   "id": "lock",
+   "title": "The lock",
+   "start": 6.6,
+   "end": 25.8
+  },
+  {
+   "id": "terminal-check",
+   "title": "Your terminal",
+   "start": 25.8,
+   "end": 30.6
+  },
+  {
+   "id": "end",
+   "title": "Keywright",
+   "start": 30.6,
+   "end": 36
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2.6,
+   "intent": "an agent is already driving the Mac",
+   "focus": [
+    "mac"
+   ]
+  },
+  {
+   "id": "keys",
+   "start": 2.6,
+   "end": 6.6,
+   "intent": "the usual setup gives every process in the terminal the keys",
+   "focus": [
+    "terminal"
+   ]
+  },
+  {
+   "id": "locked",
+   "start": 6.6,
+   "end": 9.2,
+   "intent": "Keywright holds the permissions, and starts locked",
+   "focus": [
+    "menu-locked"
+   ]
+  },
+  {
+   "id": "unlock",
+   "start": 9.2,
+   "end": 12.4,
+   "intent": "only your finger opens it",
+   "focus": [
+    "sheet-unlock"
+   ]
+  },
+  {
+   "id": "approve",
+   "start": 12.4,
+   "end": 16.8,
+   "intent": "every agent is named and asks first",
+   "focus": [
+    "approve-who"
+   ]
+  },
+  {
+   "id": "work",
+   "start": 16.8,
+   "end": 21.4,
+   "intent": "approved, it works, and you can see it",
+   "focus": [
+    "mac"
+   ]
+  },
+  {
+   "id": "off",
+   "start": 21.4,
+   "end": 25.8,
+   "intent": "one click and it is off",
+   "focus": [
+    "terminal"
+   ]
+  },
+  {
+   "id": "check",
+   "start": 25.8,
+   "end": 30.6,
+   "intent": "the terminal itself stays powerless",
+   "focus": [
+    "term-check"
+   ]
+  },
+  {
+   "id": "brand",
+   "start": 30.6,
+   "end": 31.4,
+   "intent": "the Mac gives way to the name"
+  },
+  {
+   "id": "close",
+   "start": 31.4,
+   "end": 36,
+   "intent": "the name and one line stay"
+  }
+ ],
+ "tracks": {
+  "mac": [
+   {
+    "t": 0.1,
+    "y": 110,
+    "opacity": 0
+   },
+   {
+    "t": 0.8,
+    "y": 0,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ],
+  "main": [
+   {
+    "t": 30.6,
+    "opacity": 1
+   },
+   {
+    "t": 30.9,
+    "opacity": 0,
+    "ease": "inQuad"
+   }
+  ],
+  "calc-b": [
+   {
+    "t": 1.55,
+    "opacity": 0
+   },
+   {
+    "t": 1.7,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ],
+  "term-problem": [
+   {
+    "t": 2.8,
+    "opacity": 0
+   },
+   {
+    "t": 3.0,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ],
+  "chip-ax": [
+   {
+    "t": 3.3,
+    "opacity": 0,
+    "scale": 0.6
+   },
+   {
+    "t": 3.6,
+    "opacity": 1,
+    "ease": "outBack",
+    "scale": 1
+   }
+  ],
+  "chip-sr": [
+   {
+    "t": 3.55,
+    "opacity": 0,
+    "scale": 0.6
+   },
+   {
+    "t": 3.85,
+    "opacity": 1,
+    "ease": "outBack",
+    "scale": 1
+   }
+  ],
+  "badges": [
+   {
+    "t": 6.7,
+    "x": 0,
+    "y": 0,
+    "scale": 1,
+    "opacity": 1
+   },
+   {
+    "t": 7.15,
+    "opacity": 1
+   },
+   {
+    "t": 7.3,
+    "x": 554,
+    "y": -63,
+    "scale": 0.2,
+    "opacity": 0,
+    "ease": "inOutCubic"
+   }
+  ],
+  "menu-locked-w": [
+   {
+    "t": 7.6,
+    "opacity": 0
+   },
+   {
+    "t": 7.8,
+    "opacity": 1,
+    "ease": "outCubic"
+   },
+   {
+    "t": 9.65,
+    "opacity": 1
+   },
+   {
+    "t": 9.77,
+    "opacity": 0,
+    "ease": "inQuad"
+   }
+  ],
+  "unlock-row": [
+   {
+    "t": 9.3,
+    "--lit": 0
+   },
+   {
+    "t": 9.42,
+    "--lit": 1
+   }
+  ],
+  "sheet-unlock-w": [
+   {
+    "t": 9.8,
+    "opacity": 0,
+    "scale": 0.96
+   },
+   {
+    "t": 10.05,
+    "opacity": 1,
+    "ease": "outCubic",
+    "scale": 1
+   },
+   {
+    "t": 12.1,
+    "opacity": 1
+   },
+   {
+    "t": 12.3,
+    "opacity": 0,
+    "ease": "inQuad"
+   }
+  ],
+  "fp-unlock": [
+   {
+    "t": 11.4,
+    "--pulse": 0
+   },
+   {
+    "t": 11.6,
+    "--pulse": 1,
+    "ease": "outCubic"
+   },
+   {
+    "t": 11.9,
+    "--pulse": 0
+   }
+  ],
+  "term-wait": [
+   {
+    "t": 12.55,
+    "opacity": 0
+   },
+   {
+    "t": 12.75,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ],
+  "sheet-approve-w": [
+   {
+    "t": 13.0,
+    "opacity": 0,
+    "scale": 0.96
+   },
+   {
+    "t": 13.25,
+    "opacity": 1,
+    "scale": 1,
+    "ease": "outCubic"
+   },
+   {
+    "t": 15.75,
+    "opacity": 1
+   },
+   {
+    "t": 15.95,
+    "opacity": 0,
+    "ease": "inQuad"
+   }
+  ],
+  "fp-approve": [
+   {
+    "t": 15.2,
+    "--pulse": 0
+   },
+   {
+    "t": 15.4,
+    "--pulse": 1,
+    "ease": "outCubic"
+   },
+   {
+    "t": 15.7,
+    "--pulse": 0
+   }
+  ],
+  "term-work": [
+   {
+    "t": 17.9,
+    "opacity": 0
+   },
+   {
+    "t": 18.1,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ],
+  "menu-ready-w": [
+   {
+    "t": 18.65,
+    "opacity": 0
+   },
+   {
+    "t": 18.85,
+    "opacity": 1,
+    "ease": "outCubic"
+   },
+   {
+    "t": 22.15,
+    "opacity": 1
+   },
+   {
+    "t": 22.27,
+    "opacity": 0,
+    "ease": "inQuad"
+   }
+  ],
+  "lock-row": [
+   {
+    "t": 21.7,
+    "--lit": 0
+   },
+   {
+    "t": 21.82,
+    "--lit": 1
+   }
+  ],
+  "term-refused": [
+   {
+    "t": 22.7,
+    "opacity": 0
+   },
+   {
+    "t": 22.9,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ],
+  "term-check": [
+   {
+    "t": 26.0,
+    "opacity": 0
+   },
+   {
+    "t": 26.2,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ],
+  "endcard": [
+   {
+    "t": 31.0,
+    "opacity": 0
+   },
+   {
+    "t": 31.5,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ],
+  "url": [
+   {
+    "t": 32.3,
+    "opacity": 0
+   },
+   {
+    "t": 32.7,
+    "opacity": 1,
+    "ease": "outCubic"
+   }
+  ]
+ },
+ "moves": [
+  {
+   "move": "tap",
+   "target": "t-icon",
+   "t": 7.5
+  },
+  {
+   "move": "tap",
+   "target": "t-unlock",
+   "t": 9.55
+  },
+  {
+   "move": "tap",
+   "target": "t-icon",
+   "t": 18.5,
+   "id": "tap-icon-2"
+  },
+  {
+   "move": "tap",
+   "target": "t-lock",
+   "t": 22.0
+  },
+  {
+   "move": "reveal",
+   "target": "tagline",
+   "t": 31.7,
+   "from": "below",
+   "distance": 24,
+   "dur": 0.5
+  }
+ ],
+ "camera": [
+  {
+   "t": 7.9,
+   "x": 960,
+   "y": 540,
+   "zoom": 1
+  },
+  {
+   "t": 8.8,
+   "x": 1295,
+   "y": 300,
+   "zoom": 1.6,
+   "ease": "inOutCubic"
+  },
+  {
+   "t": 10.2,
+   "x": 1295,
+   "y": 300,
+   "zoom": 1.6
+  },
+  {
+   "t": 11.1,
+   "x": 960,
+   "y": 365,
+   "zoom": 1.8,
+   "ease": "inOutCubic"
+  },
+  {
+   "t": 13.5,
+   "x": 960,
+   "y": 365,
+   "zoom": 1.8
+  },
+  {
+   "t": 14.4,
+   "x": 960,
+   "y": 395,
+   "zoom": 2.0,
+   "ease": "inOutCubic"
+  },
+  {
+   "t": 16.0,
+   "x": 960,
+   "y": 395,
+   "zoom": 2.0
+  },
+  {
+   "t": 16.9,
+   "x": 960,
+   "y": 540,
+   "zoom": 1,
+   "ease": "inOutCubic"
+  },
+  {
+   "t": 26.5,
+   "x": 960,
+   "y": 540,
+   "zoom": 1
+  },
+  {
+   "t": 27.4,
+   "x": 760,
+   "y": 340,
+   "zoom": 1.5,
+   "ease": "inOutCubic"
+  }
+ ],
+ "captions": [
+  {
+   "key": "hook",
+   "t": 0.2,
+   "until": 2.5,
+   "anchor": "bottom"
+  },
+  {
+   "key": "cap_keys",
+   "t": 2.65,
+   "until": 4.75,
+   "anchor": "bottom"
+  },
+  {
+   "key": "cap_all",
+   "t": 4.8,
+   "until": 6.6,
+   "anchor": "bottom"
+  },
+  {
+   "key": "cap_locked",
+   "t": 6.8,
+   "until": 9.1,
+   "anchor": "bottom"
+  },
+  {
+   "key": "cap_unlock",
+   "t": 9.4,
+   "until": 12.3,
+   "anchor": "bottom"
+  },
+  {
+   "key": "cap_approve",
+   "t": 12.6,
+   "until": 16.6,
+   "anchor": "bottom"
+  },
+  {
+   "key": "cap_work",
+   "t": 17.0,
+   "until": 21.2,
+   "anchor": "bottom"
+  },
+  {
+   "key": "cap_lock",
+   "t": 21.6,
+   "until": 25.6,
+   "anchor": "bottom"
+  },
+  {
+   "key": "cap_check",
+   "t": 26.0,
+   "until": 30.4,
+   "anchor": "bottom"
+  }
+ ],
+ "sfx": [
+  {
+   "name": "whoosh",
+   "t": 0.1,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 3.3,
+   "gain": 0.45
+  },
+  {
+   "name": "pop",
+   "t": 3.55,
+   "gain": 0.45
+  },
+  {
+   "name": "whoosh",
+   "t": 6.7,
+   "gain": 0.4
+  },
+  {
+   "name": "tap",
+   "t": 7.5,
+   "gain": 0.5
+  },
+  {
+   "name": "tap",
+   "t": 9.55,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 11.5,
+   "gain": 0.4
+  },
+  {
+   "name": "pop",
+   "t": 15.3,
+   "gain": 0.4
+  },
+  {
+   "name": "tap",
+   "t": 18.5,
+   "gain": 0.5
+  },
+  {
+   "name": "tap",
+   "t": 22.0,
+   "gain": 0.5
+  },
+  {
+   "name": "chime",
+   "t": 31.0,
+   "gain": 0.6
+  }
+ ],
+ "voice": [],
+ "custom": []
+}
