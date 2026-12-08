@@ -94,7 +94,8 @@ static class Wins
             return w ?? throw new ToolError($"no visible window with id {hid} (see list_windows)");
         }
         if (app == null) throw new ToolError("give app (exe name like notepad, or a pid) or a window id");
-        var wins = Of(app).Where(w => !w.Tool || true).ToList();
+        // Open menus and their shadows are windows too: an app's own windows come first.
+        var wins = Of(app).OrderBy(w => w.Class is "#32768" or "SysShadow" ? 1 : 0).ToList();
         if (wins.Count == 0) throw new ToolError($"{app} has no visible window (see list_windows / running_apps)");
         if (window == null) return wins[0];
         if (int.TryParse(window, out var idx)) return idx >= 0 && idx < wins.Count ? wins[idx] : throw new ToolError($"{app} has {wins.Count} window(s); index {idx} is out of range");

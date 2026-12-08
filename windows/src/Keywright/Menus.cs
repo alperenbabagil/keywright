@@ -47,7 +47,13 @@ static class Menus
             }
             catch (ElementNotAvailableException) { }
         }
-        return list.Distinct().Where(m => { try { return !m.Current.IsOffscreen; } catch { return false; } }).ToList();
+        // Win32 popups (#32768) are top-level windows; UI Automation may also call them offscreen,
+        // so they are found by class and kept whenever they have a place on screen.
+        foreach (var w in Wins.List(true).Where(w => w.Class == "#32768" && (pid == null || w.Pid == pid)))
+        {
+            try { list.Add(AutomationElement.FromHandle(w.Hwnd)); } catch (ElementNotAvailableException) { }
+        }
+        return list.Distinct().Where(m => { try { var r = m.Current.BoundingRectangle; return !r.IsEmpty && r.Width > 0; } catch { return false; } }).ToList();
     }
 
     static List<AutomationElement> ItemsOf(AutomationElement menu) => FindAll(menu, ControlType.MenuItem);
