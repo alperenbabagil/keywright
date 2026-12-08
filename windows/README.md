@@ -4,6 +4,11 @@ An early port of [Keywright](../README.md) to Windows 10 and 11: a tray app and 
 lets AI agents (Claude Code, Codex, Cursor, …) click, type, take screenshots, read the UI and use
 the clipboard on your PC, **only while you have it unlocked**, and only for programs you approved.
 
+**Download:** `Keywright-0.1.0-windows-x64.zip` from the
+[Windows release](https://github.com/alperenbabagil/keywright/releases/tag/windows-v0.1.0). Unzip
+it and run `Keywright.exe` (no .NET needed). It isn't code-signed yet, so the first time
+SmartScreen warns: choose **More info › Run anyway**.
+
 ## How it differs from the Mac app
 
 macOS keeps screen recording and input control behind per-app permissions, so on the Mac

@@ -6,16 +6,18 @@
 
 ### Agents drive. You hold the key.
 
-Let Claude Code, Codex, Cursor and friends click, type and see your Mac,<br>
+Let Claude Code, Codex, Cursor and friends click, type and see your Mac or Windows PC,<br>
 but only after your fingerprint opens the gate, and never once you lock it.
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000?logo=apple&logoColor=white)
+![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
 ![Swift 6.1](https://img.shields.io/badge/Swift-6.1-F05138?logo=swift&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-3b5bdb)
 ![Touch ID](https://img.shields.io/badge/unlock-Touch%20ID-2f9e44)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 [![Download for macOS](https://img.shields.io/badge/Download-Keywright%20for%20macOS-3b5bdb?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/alperenbabagil/keywright/releases/latest)
+[![Download for Windows](https://img.shields.io/badge/Download-Keywright%20for%20Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/alperenbabagil/keywright/releases/tag/windows-v0.1.0)
 
 https://github.com/user-attachments/assets/899ed76a-af59-4629-8294-cbfcddd798b4
 
@@ -117,6 +119,22 @@ open /Applications/Keywright.app
 Unlock with Touch ID, pick **Copy Claude Code command…** in the menu, run it, and start Claude
 Code. The details are in [Quick start](#quick-start) below.
 
+### On Windows (preview)
+
+1. Download **Keywright-0.1.0-windows-x64.zip** from the
+   [Windows release](https://github.com/alperenbabagil/keywright/releases/tag/windows-v0.1.0) and
+   unzip it. It doesn't need .NET installed.
+2. Run **Keywright.exe**. The exe isn't code-signed yet, so the first time SmartScreen says
+   "Windows protected your PC": choose **More info › Run anyway**.
+3. Unlock from the tray icon with Windows Hello or your Windows password, pick **Copy Claude Code
+   command…**, run it, and start Claude Code.
+
+The Windows version has the same lock, per-program approval, auto-lock and log, and most of the
+same tools (mouse, keyboard, screenshots, UI Automation, menus, tray icons, clipboard, microphone
+and camera). Windows has no screen or input permissions to take away from your terminal, so there
+Keywright is a single locked switch for agents rather than a permission holder. See
+[windows/README.md](windows/README.md) for what differs and what isn't ported yet.
+
 ## Features
 
 **Security**
@@ -167,7 +185,8 @@ See [SECURITY.md](SECURITY.md) for the full threat model.
 
 ## Requirements
 
-- macOS 14 or later (`record` needs macOS 15).
+- macOS 14 or later (`record` needs macOS 15), or Windows 10/11 x64 for the
+  [Windows version](windows/README.md).
 - Swift 6.1 or later (Xcode 16.3+) to build.
 - A Mac with Touch ID, or your login password as the fallback.
 
