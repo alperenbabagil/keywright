@@ -81,7 +81,8 @@ actor SessionApprovals {
 @MainActor
 final class AppState: ObservableObject {
     static let shared = AppState()
-    nonisolated static let version = "1.2.0"
+    /// From Info.plist, so it never drifts from the released version.
+    nonisolated static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
     nonisolated static var port: UInt16 { LaunchSettings.port }
     nonisolated static var serverAddress: String { "http://127.0.0.1:\(port)/mcp" }
 
