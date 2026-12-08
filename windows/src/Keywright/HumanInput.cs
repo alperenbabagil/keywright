@@ -21,7 +21,13 @@ sealed class HumanInput
     readonly Dictionary<string, int> kindsSinceMark = new();
     long lastAtMs;
     string? lastKind;
-    int injectedByOthers;
+    int injectedByOthers, ownUia;
+    int uiaDepth;
+
+    /// While a UI Automation action runs, Windows' own UIA proxies may post injected keys for it
+    /// (expanding a Win32 menu does): those come from Keywright, so they aren't counted as human.
+    public IDisposable OwnUiaAction() { Interlocked.Increment(ref uiaDepth); return new Done(() => Interlocked.Decrement(ref uiaDepth)); }
+    sealed class Done : IDisposable { readonly Action a; public Done(Action a) { this.a = a; } public void Dispose() => a(); }
     bool live;
     Thread? thread;
     Native.HookProc? mouseProc, keyProc;   // kept alive while hooked
@@ -52,6 +58,7 @@ sealed class HumanInput
     {
         lock (gate)
         {
+            if (injected && Volatile.Read(ref uiaDepth) > 0) { ownUia++; return; }
             total++; sinceMark++;
             kindsSinceMark[kind] = kindsSinceMark.GetValueOrDefault(kind) + 1;
             lastAtMs = NowMs; lastKind = kind;
@@ -116,6 +123,6 @@ sealed class HumanInput
 
     public Dictionary<string, object?> Summary()
     {
-        lock (gate) return new() { ["total"] = total, ["live"] = live, ["injectedByOtherPrograms"] = injectedByOthers };
+        lock (gate) return new() { ["total"] = total, ["live"] = live, ["injectedByOtherPrograms"] = injectedByOthers, ["postedByUiaActions"] = ownUia };
     }
 }

@@ -130,7 +130,8 @@ static partial class Tools
                     HumanInput.Shared.RequireQuiet(a.Double("humanQuietMs") ?? Settings.HumanQuietMs);
                     Driver.Shared.BeginLog();
                 }
-                var o = def.Run(a);
+                ToolOutput o;
+                using (name.StartsWith("ax_") ? HumanInput.Shared.OwnUiaAction() : null) o = def.Run(a);
                 // Locked while it ran: the result (a screenshot, a tree) must not leave.
                 Control.CheckLocked();
                 if (isInput) o.Json["posted"] = Driver.Shared.PostedSummary();

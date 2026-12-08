@@ -33,7 +33,14 @@ static class PeerFinder
                     var row = Marshal.PtrToStructure<Native.MIB_TCPROW_OWNER_PID>(buf + 4 + i * rowSize);
                     if (Port(row.localPort) == clientPort && Port(row.remotePort) == serverPort && (row.localAddr & 0xFF) == 127)
                     {
-                        var path = Native.ProcessPath(row.owningPid) ?? "?";
+                        // A process Keywright can't open (another user's, or elevated) has no readable
+                        // path: name it from the process list and tie any approval to that one process.
+                        var path = Native.ProcessPath(row.owningPid);
+                        if (path == null)
+                        {
+                            var exe = Snapshot().TryGetValue(row.owningPid, out var e) ? e.exe : "unknown";
+                            return new PeerProcess(row.owningPid, $"{exe} (pid {row.owningPid}, path not readable)", HostApp(row.owningPid));
+                        }
                         return new PeerProcess(row.owningPid, path, HostApp(row.owningPid));
                     }
                 }

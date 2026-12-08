@@ -26,6 +26,7 @@ static class Uia
             if (e.TryGetCurrentPattern(TogglePattern.Pattern, out var t)) return ((TogglePattern)t).Current.ToggleState.ToString();
             if (e.TryGetCurrentPattern(RangeValuePattern.Pattern, out var r)) return ((RangeValuePattern)r).Current.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
             if (e.TryGetCurrentPattern(SelectionItemPattern.Pattern, out var s)) return ((SelectionItemPattern)s).Current.IsSelected ? "selected" : null;
+            if (e.TryGetCurrentPattern(TextPattern.Pattern, out var tp)) return ((TextPattern)tp).DocumentRange.GetText(2000);
         }
         catch (ElementNotAvailableException) { }
         return null;
