@@ -31,14 +31,16 @@ approval are what keep out local programs.
 
 ## Build and run
 
-Needs the .NET 8 SDK.
+Needs the .NET 8 SDK. `build.ps1` runs the tests and makes a self-contained zip (no .NET needed
+on the PC that runs it) in `windows\dist`:
 
 ```powershell
 cd windows
-dotnet test tests\Keywright.Core.Tests
-dotnet build src\Keywright -c Release
-.\src\Keywright\bin\Release\net8.0-windows10.0.19041.0\Keywright.exe
+.\build.ps1
+.\dist\Keywright\Keywright.exe
 ```
+
+The exe isn't code-signed yet, so SmartScreen warns the first time (More info › Run anyway).
 
 Keywright shows a tray icon (gray while locked) and asks you to unlock. Right-click it for the menu:
 Unlock / Lock, Pause (`Ctrl+Alt+Win+Esc`), approved agents, auto-lock, *Copy Claude Code
@@ -66,6 +68,9 @@ Same names and arguments as on the Mac where the feature exists on both:
 | Windows and apps | `list_windows`, `running_apps`, `activate_app`, `launch_app`, `quit_app`, `open_url`, `open_file`, `wait_for_window` |
 | UI Automation | `ax_tree`, `ax_find`, `ax_press`, `ax_set_value`, `ax_focus`, `wait_for_ax` |
 | Clipboard | `clipboard_get`, `clipboard_set`, `clipboard_change_count` |
+| Menus and tray | `menu` (menu bar, or `popup: true` for an open context menu), `status_items`, `click_status_item`, `menu_extra` |
+| Focus | `watch_focus` (start / read / stop, with bounces) |
+| Microphone and camera | `list_media_devices`, `record_audio` (.wav), `capture_camera_frame` |
 
 Differences from the Mac:
 
@@ -80,10 +85,16 @@ Differences from the Mac:
 - Key tools refuse while a terminal or editor is the active app (Windows Terminal, PowerShell,
   cmd, VS Code, Cursor…), as on the Mac.
 
-Not ported yet: `menu`, `menu_extra`, `status_items`, `click_status_item` (tray icons),
-`watch_focus`, `record`, `record_audio`, `capture_camera_frame`, `list_media_devices`,
-`record_events`, `watch_events`, `event_taps`, `selftest`, `force_click`, `chrome_profiles`,
-`open_chrome`, the `watch` / `when` options on input tools, and `keywright-run`.
+- Tray icons are found by name (their tooltip), not by process: Windows doesn't say which
+  program owns a tray icon.
+- `record_audio` writes .wav (the Mac writes .m4a). Windows asks desktop programs no question for
+  the microphone or camera: the switches in Settings › Privacy decide, and a tool that is blocked
+  says so.
+
+Not ported yet: `record` (screen video), `record_events`, `watch_events`, `event_taps`,
+`selftest`, `force_click` (no Windows equivalent), `chrome_profiles`, `open_chrome`, the `watch` /
+`when` options on input tools, and `keywright-run`. `keywright-check` has no Windows version
+because there are no permissions to check.
 
 ## Settings
 
