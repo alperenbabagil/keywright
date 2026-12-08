@@ -130,10 +130,10 @@ static partial class Tools
                 double along = Math.Clamp(a.Double("along", 0.5), 0, 1);
                 (double sx, double sy, double ex, double ey, int ux, int uy) = edge switch
                 {
-                    "left" => (b.Left + 40.0, b.Top + along * (b.Height - 1), b.Left, b.Top + along * (b.Height - 1), -1, 0),
-                    "right" => (b.Right - 41.0, b.Top + along * (b.Height - 1), b.Right - 1, b.Top + along * (b.Height - 1), 1, 0),
-                    "top" => (b.Left + along * (b.Width - 1), b.Top + 40.0, b.Left + along * (b.Width - 1), b.Top, 0, -1),
-                    _ => (b.Left + along * (b.Width - 1), b.Bottom - 41.0, b.Left + along * (b.Width - 1), b.Bottom - 1, 0, 1),
+                    "left" => ((double, double, double, double, int, int))(b.Left + 40.0, b.Top + along * (b.Height - 1), b.Left, b.Top + along * (b.Height - 1), -1, 0),
+                    "right" => (b.Right - 41.0, b.Top + along * (b.Height - 1), b.Right - 1.0, b.Top + along * (b.Height - 1), 1, 0),
+                    "top" => (b.Left + along * (b.Width - 1), b.Top + 40.0, b.Left + along * (b.Width - 1), (double)b.Top, 0, -1),
+                    _ => (b.Left + along * (b.Width - 1), b.Bottom - 41.0, b.Left + along * (b.Width - 1), b.Bottom - 1.0, 0, 1),
                 };
                 Driver.Shared.MoveTo(sx, sy);
                 Driver.Shared.Glide(ex, ey, 150);
