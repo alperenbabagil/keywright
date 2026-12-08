@@ -10,14 +10,14 @@ Let Claude Code, Codex, Cursor and friends click, type and see your Mac or Windo
 but only after your fingerprint opens the gate, and never once you lock it.
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000?logo=apple&logoColor=white)
-![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
+![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoMTF2MTFIMHpNMTMgMGgxMXYxMUgxM3pNMCAxM2gxMXYxMUgwek0xMyAxM2gxMXYxMUgxM3oiLz48L3N2Zz4%3D)
 ![Swift 6.1](https://img.shields.io/badge/Swift-6.1-F05138?logo=swift&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-3b5bdb)
 ![Touch ID](https://img.shields.io/badge/unlock-Touch%20ID-2f9e44)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 [![Download for macOS](https://img.shields.io/badge/Download-Keywright%20for%20macOS-3b5bdb?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/alperenbabagil/keywright/releases/latest)
-[![Download for Windows](https://img.shields.io/badge/Download-Keywright%20for%20Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/alperenbabagil/keywright/releases/tag/windows-v0.1.0)
+[![Download for Windows](https://img.shields.io/badge/Download-Keywright%20for%20Windows-0078D4?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoMTF2MTFIMHpNMTMgMGgxMXYxMUgxM3pNMCAxM2gxMXYxMUgwek0xMyAxM2gxMXYxMUgxM3oiLz48L3N2Zz4%3D)](https://github.com/alperenbabagil/keywright/releases/tag/windows-v0.1.0)
 
 https://github.com/user-attachments/assets/899ed76a-af59-4629-8294-cbfcddd798b4
 
