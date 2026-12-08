@@ -88,7 +88,8 @@ sealed class App : ApplicationContext
         tray.Visible = true;
         tray.MouseUp += (_, e) => { if (e.Button == MouseButtons.Left) { if (Control.Locked) Unlock(); else ShowMenu(); } };
         tray.ContextMenuStrip = new ContextMenuStrip();
-        tray.ContextMenuStrip.Opening += (_, _) => BuildMenu(tray.ContextMenuStrip);
+        // An empty ContextMenuStrip starts Opening with Cancel = true; the items are built here.
+        tray.ContextMenuStrip.Opening += (_, e) => { BuildMenu(tray.ContextMenuStrip); e.Cancel = false; };
         Control.Changed += () => { try { ui.BeginInvoke(new Action(RefreshIcon)); } catch { } };
         ui.Hotkey += () => Control.SetPaused(!Control.Paused);
         if (!Native.RegisterHotKey(ui.Handle, 1, Native.MOD_CONTROL | Native.MOD_ALT | Native.MOD_WIN | Native.MOD_NOREPEAT, 0x1B))
