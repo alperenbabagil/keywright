@@ -15,7 +15,7 @@ namespace Keywright;
 static partial class Tools
 {
     static List<ToolDef>? all;
-    public static List<ToolDef> All => all ??= Info().Concat(Mouse()).Concat(Keyboard()).Concat(ScreenTools()).Concat(WindowTools()).Concat(Accessibility()).Concat(ClipboardTools()).ToList();
+    public static List<ToolDef> All => all ??= Info().Concat(Mouse()).Concat(Keyboard()).Concat(ScreenTools()).Concat(WindowTools()).Concat(Accessibility()).Concat(ClipboardTools()).Concat(MenuTools()).Concat(MediaTools()).ToList();
 
     static ToolOutput Out(Dictionary<string, object?>? d = null) => new(d ?? new());
 
@@ -572,5 +572,114 @@ static partial class Tools
 
         yield return new("clipboard_change_count", "The clipboard sequence number (increments on every copy).",
             S.Object(), a => Out(new() { ["changeCount"] = GetClipboardSequenceNumber() }), WhilePaused: true);
+    }
+
+    // ---------------- Menus, tray icons, focus ----------------
+    static IEnumerable<ToolDef> MenuTools()
+    {
+        yield return new("menu", "Pick an item from an app window's menu bar, e.g. [\"File\", \"Save As\"] or [\"View\", \"Zoom\", \"Zoom In\"] (names as shown, without & or shortcuts). popup: true picks from the menu that is open right now instead (a context menu or a tray icon's menu, after a right click). An empty itemPath with popup: true lists the open menu's items.",
+            S.Object(new JsonObject
+            {
+                ["app"] = AppSchema(), ["window"] = S.Str("Title substring or index"), ["windowId"] = S.Int("Window id"),
+                ["itemPath"] = S.Strs("Item names, outermost first"), ["popup"] = S.Bool("Pick from the open popup menu (default false)"),
+            }, "itemPath"), a =>
+            {
+                var path = a.Strings("itemPath") ?? new();
+                bool popup = a.Bool("popup", false);
+                if (popup && path.Count == 0) return Out(new() { ["items"] = Menus.PopupItems() });
+                var w = popup && a.Str("app") == null && a.Int("windowId") == null ? null : Wins.Find(a.Str("app"), a.Str("window"), a.Int("windowId"));
+                using (HumanInput.Shared.OwnUiaAction()) return Out(Menus.Pick(w, path, popup));
+            });
+
+        yield return new("status_items", "Icons in the notification area (system tray), left to right: name (the icon's tooltip), area (visible on the taskbar, or overflow behind the ^ button), index, frame and center in desktop pixels. includeOverflow opens the ^ panel to list hidden icons too.",
+            S.Object(new JsonObject { ["app"] = S.Str("Only icons whose name contains this"), ["includeOverflow"] = S.Bool("Open the hidden-icons panel and list those too (default false)") }),
+            a =>
+            {
+                var icons = Menus.TrayIcons(a.Bool("includeOverflow", false));
+                if (a.Str("app") is string f) icons = icons.Where(i => i.Name.Contains(f, StringComparison.OrdinalIgnoreCase)).ToList();
+                return Out(new() { ["items"] = icons.Select(Menus.Json).ToList() });
+            }, WhilePaused: true);
+
+        yield return new("click_status_item", "Click a notification-area (tray) icon chosen by a part of its name (see status_items) and index among the matches (default 0): a real mouse click at its centre. button right opens its context menu (then pick with menu {popup: true}); count 2 double-clicks. Opens the hidden-icons panel when the icon is there.",
+            S.Object(new JsonObject { ["app"] = S.Str("Part of the icon's name"), ["index"] = S.Int("Among the matches (default 0)"), ["button"] = ButtonSchema(), ["count"] = S.Int("1 or 2") }, "app"),
+            a =>
+            {
+                var icon = Menus.FindIcon(a.ReqStr("app"), a.Int("index", 0));
+                if (icon.Frame.IsEmpty) throw new ToolError($"'{icon.Name}' has no place on screen");
+                Driver.Shared.MoveTo(icon.Frame.X + icon.Frame.Width / 2, icon.Frame.Y + icon.Frame.Height / 2);
+                Control.Sleep(60);
+                Driver.Shared.Click(a.Str("button", "left"), a.Int("count", 1));
+                return Out(new() { ["clicked"] = Menus.Json(icon) });
+            });
+
+        yield return new("menu_extra", "Open a notification-area (tray) icon's context menu with a right click and pick itemPath in it (e.g. [\"Settings\"]). An empty itemPath opens the menu and lists its items.",
+            S.Object(new JsonObject { ["app"] = S.Str("Part of the icon's name"), ["index"] = S.Int("Among the matches (default 0)"), ["itemPath"] = S.Strs("Item names") }, "app"),
+            a =>
+            {
+                var icon = Menus.FindIcon(a.ReqStr("app"), a.Int("index", 0));
+                Driver.Shared.MoveTo(icon.Frame.X + icon.Frame.Width / 2, icon.Frame.Y + icon.Frame.Height / 2);
+                Control.Sleep(60);
+                Driver.Shared.Click("right", 1);
+                Control.Sleep(400);
+                var path = a.Strings("itemPath") ?? new();
+                if (path.Count == 0) return Out(new() { ["icon"] = Menus.Json(icon), ["items"] = Menus.PopupItems() });
+                using (HumanInput.Shared.OwnUiaAction()) return Out(Menus.Pick(null, path, popup: true));
+            });
+
+        yield return new("watch_focus", "Focus timeline. action start: begin recording foreground-window changes (foregroundChanged, with appActivated/appDeactivated when the app changes, and minimized/restored). Each event: seq, t (ms since start), atMillis, kind, pid, app, window {windowId, title, bounds}. action read: events after since (use the returned next as the next since) plus bounces — a window that lost the foreground and got it back within bounceMs (default 200). action stop: stop recording.",
+            S.Object(new JsonObject
+            {
+                ["action"] = S.Enum("Default read", "start", "read", "stop"), ["since"] = S.Int("read: events with seq > since"),
+                ["limit"] = S.Int("read: max events (default 500)"), ["bounceMs"] = S.Num("read: max gap for a bounce (default 200)"),
+            }), a => a.Enum("action", "read", "start", "read", "stop") switch
+            {
+                "start" => Out(FocusWatch.Shared.Start()),
+                "stop" => Out(FocusWatch.Shared.Stop()),
+                _ => Out(FocusWatch.Shared.Read(a.Int("since", 0), a.Int("limit", 500), a.Double("bounceMs", 200))),
+            }, WhilePaused: true);
+    }
+
+    // ---------------- Microphone and cameras ----------------
+    static IEnumerable<ToolDef> MediaTools()
+    {
+        yield return new("list_media_devices", "Microphones and cameras: id, name, state, default, and whether Windows lets desktop apps use the microphone and camera (Settings › Privacy). Lists only.",
+            S.Object(), a => Out(MediaDevices.List()), WhilePaused: true);
+
+        yield return new("record_audio", "Record sound from a microphone to a .wav. {seconds} records and returns when done (max 600); {action: start} returns at once with an id while it keeps recording (stops by itself after maxSeconds, default 600), then {action: stop, id} finishes it; {action: list} shows running ones. The result has path, bytes, durationSeconds, peakDb/rmsDb (dBFS), digitalSilence and loud: stretches at or above loudDb (default -35) as {start, end, peakDb} in seconds. Locking or pausing Keywright stops a recording and deletes the file.",
+            S.Object(new JsonObject
+            {
+                ["action"] = S.Enum("Default record (needs seconds)", "record", "start", "stop", "list"), ["seconds"] = S.Num("record: how long (max 600)"),
+                ["maxSeconds"] = S.Num("start: stop by itself after this long (default 600, max 3600)"), ["id"] = S.Str("stop: which recording"),
+                ["device"] = S.Str("Microphone id or a unique part of its name (default: the default microphone)"),
+                ["path"] = S.Str("Output .wav"), ["loudDb"] = S.Num("Loud level in dBFS (default -35)"),
+            }), a =>
+            {
+                switch (a.Enum("action", "record", "record", "start", "stop", "list"))
+                {
+                    case "list": return Out(new() { ["running"] = AudioRecording.ListRunning() });
+                    case "stop": return Out(AudioRecording.Find(a.Str("id")).Stop());
+                    case "start":
+                        var r = AudioRecording.Start(a.Str("device"), a.Str("path"), Math.Clamp(a.Double("maxSeconds", 600), 1, 3600), a.Double("loudDb", -35));
+                        return Out(new() { ["id"] = r.Id, ["path"] = r.Path, ["device"] = r.Device, ["recording"] = true });
+                    default:
+                        var secs = a.Double("seconds") ?? throw new ToolError("seconds is required (or use action start/stop)");
+                        var rec = AudioRecording.Start(a.Str("device"), a.Str("path"), 0, a.Double("loudDb", -35));
+                        try { Control.Sleep(Math.Clamp(secs, 0.1, 600) * 1000, checkPause: true); }
+                        catch { AudioRecording.DiscardAll("call ended early"); throw; }
+                        return Out(rec.Stop());
+                }
+            });
+
+        yield return new("capture_camera_frame", "One still from a camera (the laptop's own or a USB webcam). Waits warmupMs after the camera starts so exposure settles. Returns the image, the saved path, its pixel size and the device.",
+            S.Object(new JsonObject
+            {
+                ["device"] = S.Str("Camera id or a unique part of its name (default: the front camera)"), ["path"] = S.Str("Save here (.jpg or .png)"),
+                ["warmupMs"] = S.Num("Default 1000"), ["timeoutMs"] = S.Num("Default 10000"), ["inline"] = S.Bool("Return the image in the result (default true)"),
+            }), a =>
+            {
+                var o = Out(Camera.Still(a.Str("device"), a.Str("path"), a.Double("warmupMs", 1000), a.Double("timeoutMs", 10000), out var bytes, out var mime));
+                if (a.Bool("inline", true)) o.Image = (Convert.ToBase64String(bytes), mime);
+                return o;
+            });
     }
 }

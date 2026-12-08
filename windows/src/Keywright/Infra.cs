@@ -14,8 +14,9 @@ static class Paths
     public static readonly string Data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Keywright");
     public static readonly string Logs = Path.Combine(Data, "Logs");
     public static readonly string Captures = Path.Combine(Data, "Captures");
+    public static readonly string Media = Path.Combine(Data, "Media");
     public static string LogFile => Path.Combine(Logs, "keywright.log");
-    static Paths() { Directory.CreateDirectory(Logs); Directory.CreateDirectory(Captures); }
+    static Paths() { Directory.CreateDirectory(Logs); Directory.CreateDirectory(Captures); Directory.CreateDirectory(Media); }
 }
 
 static class Log
@@ -135,7 +136,13 @@ static class Control
         Changed?.Invoke();
     }
 
-    public static void SetPaused(bool p) { paused = p; Log.Write(p ? "paused" : "resumed"); Changed?.Invoke(); }
+    public static void SetPaused(bool p)
+    {
+        paused = p;
+        Log.Write(p ? "paused" : "resumed");
+        if (p) { AudioRecording.DiscardAll("paused"); Driver.Shared.ReleaseAll(); }
+        Changed?.Invoke();
+    }
     public static void Touch() => Interlocked.Exchange(ref lastActivityTicks, DateTime.UtcNow.Ticks);
     public static void Begin() { Interlocked.Increment(ref busy); Touch(); Changed?.Invoke(); }
     public static void End() { Interlocked.Decrement(ref busy); Touch(); Changed?.Invoke(); }

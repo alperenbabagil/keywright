@@ -160,6 +160,8 @@ sealed class App : ApplicationContext
         if (Control.Locked) return;
         Control.SetLocked(true);
         Driver.Shared.ReleaseAll();
+        AudioRecording.DiscardAll("locked");
+        FocusWatch.Shared.Stop();
         host?.SetLocked(true);
         approvals.LockReset();
         PromptWindow.CancelAll();
