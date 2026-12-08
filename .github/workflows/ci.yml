@@ -16,3 +16,18 @@ jobs:
         run: swift build
       - name: Test
         run: swift test
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test core
+        run: dotnet test tests/Keywright.Core.Tests
+      - name: Build app
+        run: dotnet build src/Keywright -c Release
