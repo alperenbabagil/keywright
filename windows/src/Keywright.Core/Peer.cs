@@ -52,7 +52,9 @@ public sealed class ProgramApprovals
         }
     }
 
-    public async Task<bool> AskAsync(PeerProcess? peer)
+    /// True = approved, false = refused, null = no answer (locked meanwhile or the prompt timed out):
+    /// nothing is recorded, so the next call asks again.
+    public async Task<bool?> AskAsync(PeerProcess? peer)
     {
         if (peer == null) return false;
         var key = Key(peer);
@@ -62,7 +64,7 @@ public sealed class ProgramApprovals
         {
             if (Decided(key) is { } d2) return d2;
             var ok = await askOwner(peer);
-            if (ok == null) return false;
+            if (ok == null) return null;
             lock (gate) { if (ok.Value) approved.Add(key); else refused.Add(key); }
             return ok.Value;
         }

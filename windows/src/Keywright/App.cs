@@ -162,6 +162,7 @@ sealed class App : ApplicationContext
         Driver.Shared.ReleaseAll();
         host?.SetLocked(true);
         approvals.LockReset();
+        PromptWindow.CancelAll();
         unlockedAt = null;
         lockReason = reason;
         Log.Write("locked: tool calls refused" + (reason != null ? $" (auto-lock: {reason})" : ""));
@@ -193,11 +194,14 @@ sealed class App : ApplicationContext
     Task<bool?> AskOwnerAsync(PeerProcess peer) => OnUiAsync<bool?>(async () =>
     {
         if (Control.Locked) return null;
-        tray.ShowBalloonTip(4000, "Keywright: approve an agent?", $"{peer.Who} wants to control this PC.", ToolTipIcon.Warning);
-        bool ok = await Auth.VerifyAsync(ui.Handle,
-            $"let {peer.Who} control this PC through Keywright, now and in its later sessions, until you quit Keywright or forget it. Program: {peer.Path}");
-        if (Control.Locked) return null;
-        if (ok) { approvedClients.Add(peer.Who); Log.Write($"program approved: {peer.Who} (pid {peer.Pid}) {peer.Path}"); }
+        Log.Write($"asking the owner to approve {peer.Who} (pid {peer.Pid}) {peer.Path}");
+        var ok = await PromptWindow.AskAsync(
+            $"Let {peer.Who} control this PC?",
+            $"{peer.Who} wants to use Keywright to see the screen, click and type on this PC.\n\nProgram: {peer.Path}\n\nIf you allow it, it can do so now and in its later sessions, until you quit Keywright or choose Forget approved agents. Choose Allow and confirm with Windows Hello or your password.",
+            $"let {peer.Who} control this PC through Keywright.",
+            TimeSpan.FromMinutes(2));
+        if (Control.Locked || ok == null) { Log.Write($"no answer for {peer.Who}"); return null; }
+        if (ok.Value) { approvedClients.Add(peer.Who); Log.Write($"program approved: {peer.Who} (pid {peer.Pid}) {peer.Path}"); }
         else Log.Write($"program refused by the owner until the next lock: {peer.Who} (pid {peer.Pid}) {peer.Path}");
         return ok;
     });

@@ -134,6 +134,17 @@ public class PeerTests
         Assert.Equal(3, asks);
         Assert.False(await a.AskAsync(null));
     }
+
+    [Fact]
+    public async Task NoAnswerIsNotRecorded()
+    {
+        int asks = 0;
+        var a = new ProgramApprovals(_ => { asks++; return Task.FromResult<bool?>(null); });
+        var p = new PeerProcess(5, @"C:\x\claude.exe");
+        Assert.Null(await a.AskAsync(p));
+        Assert.Null(await a.AskAsync(p));
+        Assert.Equal(2, asks);
+    }
 }
 
 public class KeyMapTests
@@ -233,7 +244,7 @@ public class RouterTests
     {
         var tools = new FakeTools();
         int asks = 0;
-        var r = new McpRouter(tools, TimeSpan.FromHours(1), locked: true) { Approve = _ => { asks++; return Task.FromResult(true); } };
+        var r = new McpRouter(tools, TimeSpan.FromHours(1), locked: true) { Approve = _ => { asks++; return Task.FromResult<bool?>(true); } };
         var sid = await Init(r);
         Assert.Equal(0, asks);
         var list = await r.HandleAsync("POST", sid, Msg("tools/list", 3), Me);
@@ -261,7 +272,7 @@ public class RouterTests
     public async Task RefusedSessionStaysRefusedUntilLock()
     {
         var tools = new FakeTools();
-        var r = new McpRouter(tools, TimeSpan.FromHours(1), locked: true) { Approve = _ => Task.FromResult(false) };
+        var r = new McpRouter(tools, TimeSpan.FromHours(1), locked: true) { Approve = _ => Task.FromResult<bool?>(false) };
         var sid = await Init(r);
         r.SetLocked(false);
         Assert.Contains("refused", (await Call(r, sid))["content"]![0]!["text"]!.GetValue<string>());
@@ -269,9 +280,22 @@ public class RouterTests
     }
 
     [Fact]
+    public async Task UnansweredPromptAsksAgainNextCall()
+    {
+        var tools = new FakeTools();
+        bool? answer = null;
+        var r = new McpRouter(tools, TimeSpan.FromHours(1), locked: true) { Approve = _ => Task.FromResult(answer) };
+        var sid = await Init(r);
+        r.SetLocked(false);
+        Assert.Contains("didn't answer", (await Call(r, sid))["content"]![0]!["text"]!.GetValue<string>());
+        answer = true;
+        Assert.False((await Call(r, sid))["isError"]!.GetValue<bool>());
+    }
+
+    [Fact]
     public async Task SessionAnswersOnlyItsOwner()
     {
-        var r = new McpRouter(new FakeTools(), TimeSpan.FromHours(1)) { Approve = _ => Task.FromResult(true) };
+        var r = new McpRouter(new FakeTools(), TimeSpan.FromHours(1)) { Approve = _ => Task.FromResult<bool?>(true) };
         var sid = await Init(r);
         var other = await r.HandleAsync("POST", sid, Msg("tools/list", 3), Me with { Pid = 7 });
         Assert.Equal(403, other.Status);
@@ -280,7 +304,7 @@ public class RouterTests
     [Fact]
     public async Task UnlockedInitializeAsksAndForbidsOnNo()
     {
-        var r = new McpRouter(new FakeTools(), TimeSpan.FromHours(1)) { Approve = _ => Task.FromResult(false) };
+        var r = new McpRouter(new FakeTools(), TimeSpan.FromHours(1)) { Approve = _ => Task.FromResult<bool?>(false) };
         var reply = await r.HandleAsync("POST", null, Msg("initialize", 1), Me);
         Assert.Equal(403, reply.Status);
     }
@@ -318,7 +342,7 @@ public class HostTests
     public async Task EndToEndOverLoopback()
     {
         var token = BearerToken.Generate();
-        var router = new McpRouter(new FakeTools(), TimeSpan.FromHours(1)) { Approve = p => Task.FromResult(p != null) };
+        var router = new McpRouter(new FakeTools(), TimeSpan.FromHours(1)) { Approve = p => Task.FromResult<bool?>(p != null) };
         int? seenClientPort = null;
         var host = new McpHttpHost(router, 0, () => token, (client, server) =>
         {

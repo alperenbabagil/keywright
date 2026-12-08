@@ -36,6 +36,7 @@ public static class CallRefusal
 {
     public const string Locked = "Keywright is locked: ask the user to unlock it (Windows Hello or password from the Keywright tray icon), then retry. Don't work around it by calling the endpoint from other processes (they are refused too) or by driving the PC some other way (PowerShell SendKeys, AutoHotkey, Python, etc.).";
     public const string Refused = "The PC's owner refused this connection: Keywright won't run tools for this program until it's locked and unlocked again.";
+    public const string NoAnswer = "The PC's owner didn't answer the approval prompt in time (a Keywright window on the PC's screen). Ask them to watch for it, then retry.";
     public const string Unidentified = "Keywright couldn't identify the process on the other end of this connection, so it can't ask the owner to approve it.";
 
     public static JsonObject ToolError(string text) => new()
@@ -64,7 +65,7 @@ public sealed class McpRouter
     int epoch;
 
     /// Asked before a session may run tools; null = every authenticated client may.
-    public Func<PeerProcess?, Task<bool>>? Approve { get; set; }
+    public Func<PeerProcess?, Task<bool?>>? Approve { get; set; }
     public bool Locked { get; private set; }
 
     public McpRouter(IToolHost tools, TimeSpan idleTimeout, bool locked = false)
@@ -145,7 +146,7 @@ public sealed class McpRouter
                     if (peer == null) { _ = await approve(null); return Forbidden; }
                     approved = false;
                 }
-                else if (!await approve(peer)) return Forbidden;
+                else if (await approve(peer) != true) return Forbidden;
             }
             var sid = Guid.NewGuid().ToString();
             lock (gate) sessions[sid] = new Session { LastUsed = DateTime.UtcNow, Owner = owner, Approved = approved };
@@ -241,7 +242,8 @@ public sealed class McpRouter
             // A lock while the prompt was up wins over its answer.
             if (Locked || epoch != before) return CallRefusal.Locked;
             if (!sessions.TryGetValue(sid, out var s)) return CallRefusal.Locked;
-            if (ok) { s.Approved = true; return null; }
+            if (ok == null) return CallRefusal.NoAnswer;
+            if (ok.Value) { s.Approved = true; return null; }
             s.Refused = true;
             return CallRefusal.Refused;
         }
